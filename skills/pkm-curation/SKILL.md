@@ -21,7 +21,10 @@ Prefer small, reviewable edits when the user asks for staged work. For bulk cura
 2. Understand local conventions.
    - Inspect nearby lines before editing.
    - The vault is Obsidian, migrated from Logseq (see `MIGRATION-REPORT.md`). Preserve the indented-bullet outline style, existing front matter, `^block-id` anchors, and existing tags. Leave legacy `collapsed::` and `id::` lines in old content alone, but do not add them to new content.
-   - Give new pages front matter with a `title:` line.
+   - Give new pages front matter with a `title:` line. Front matter holds only `title:` (plus `tags:` on a few imported course pages); topic tags live in a `- Tags:: [[X]] [[Y]]` bullet property in the body (1,020 pages use it, none mix it with front-matter tags). Keep that form; do not convert in bulk.
+   - Unresolved `[[X]]` links are acceptable placeholders (property values such as `Author:: [[Name]]`, tags with no page yet). Do not create or unlink them without approval. Do fix near-misses: names from before the `:` → `-` rename, plural/singular, `CI/CD` vs `CICD`; use `[[Real Name|old text]]`.
+   - Journal pages are `journals/YYYY-MM-DD.md`; block links to them are `[[YYYY-MM-DD#^id]]`. Every `[[Page#^id]]` needs a `^id` at the end of the target block's line; when moving or editing a target block keep its anchor.
+   - Leave `{{query: ...}}` in `Queries` and Handlebars examples (`{{#if}}`) in `Ember 1.x`; they are content, not leftover embeds.
    - Avoid `: ? * " < > | %` in file names (they broke the Logseq export). Use `-` instead, and rewrite wikilinks to match when renaming.
    - Prefer Markdown links: `[Readable Title](https://example.com)`.
    - Write tags as wikilinks: `[[Topic]]`, e.g. `[[Multi Word Topic]]`. Do not write `#[[Topic]]`; that is Logseq syntax and is not a tag in Obsidian. Keep `#SingleWord` only where a page already uses it.
