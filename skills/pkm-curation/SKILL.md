@@ -20,7 +20,7 @@ Prefer small, reviewable edits when the user asks for staged work. For bulk cura
 
 2. Understand local conventions.
    - Inspect nearby lines before editing.
-   - The vault is Obsidian, migrated from Logseq (see `MIGRATION-REPORT.md`). Preserve the indented-bullet outline style, existing front matter, `^block-id` anchors, and existing tags. Leave legacy `collapsed::` and `id::` lines in old content alone, but do not add them to new content.
+   - The vault is Obsidian, migrated from Logseq (see `MIGRATION-REPORT.md`). Preserve the indented-bullet outline style, existing front matter, `^block-id` anchors, and existing tags. Never write `collapsed::` lines (Obsidian shows them as stray text; all 138 were removed 2026-11-29). Leave legacy `id::` lines alone.
    - Give new pages front matter with a `title:` line. Front matter holds only `title:` (plus `tags:` on a few imported course pages); topic tags live in a `- Tags:: [[X]] [[Y]]` bullet property in the body (1,020 pages use it, none mix it with front-matter tags). Keep that form; do not convert in bulk.
    - Unresolved `[[X]]` links are acceptable placeholders (property values such as `Author:: [[Name]]`, tags with no page yet). Do not create or unlink them without approval. Do fix near-misses: names from before the `:` → `-` rename, plural/singular, `CI/CD` vs `CICD`; use `[[Real Name|old text]]`.
    - Journal pages are `journals/YYYY-MM-DD.md`; block links to them are `[[YYYY-MM-DD#^id]]`. Every `[[Page#^id]]` needs a `^id` at the end of the target block's line; when moving or editing a target block keep its anchor.
