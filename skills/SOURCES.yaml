@@ -444,8 +444,8 @@ skills:
   - name: reviewing-changes
     path: "reviewing-changes"
     collection: "local"
-    version: 3
-    sha256: "d2c3a94044a3e47fe8dff2259b590d2d0dd24f8c110af19981c124ffa4bbc53c"
+    version: 4
+    sha256: "0b27844443d7d5b2233f514d5cf5eff780c6af300cbf4a5e9c0c498275946aea"
     file_count: 1
   - name: reviewing-pr-fixes
     path: "reviewing-pr-fixes"
