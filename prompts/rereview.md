@@ -12,4 +12,4 @@ earlier round or another conversation.
 Check the branch out and read it from the working tree. Do not review file-by-file through
 the forge API.
 
-You are the reviewer this round. Follow `reviewing-changes` in re-review mode.
+You are the reviewer this round. Follow `bloodhound` in re-review mode.
