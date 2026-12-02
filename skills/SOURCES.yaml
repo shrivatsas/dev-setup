@@ -481,8 +481,8 @@ skills:
   - name: shepherd
     path: "shepherd"
     collection: "local"
-    version: 7
-    sha256: "3c3a784a84a812d99b0bf1d4448eca3be2847767502a162c10f4096cb8fc987a"
+    version: 8
+    sha256: "8161894b80856c45736ef61c9ba05ccc39186f30e4858741c7ee10292e6372f5"
     file_count: 2
   - name: ship-learn-next
     path: "ship-learn-next"
