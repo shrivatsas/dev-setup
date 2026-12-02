@@ -40,6 +40,12 @@ plan ──> user approves ──> build on a branch ──> draft PR ──> re
 - **Every review is posted on the PR**, as one review with the `COMMENT` event and inline
   comments anchored to lines. Never keep findings in `.tmp/`, a handoff file or chat. A builder
   reads its findings from the PR.
+- **Reviews, fix rounds and re-reviews follow the `reviewing-changes` skill**, in its review,
+  fix and re-review modes. It is the one definition of how a review is structured (intent, then
+  approach, then details, then cleanup; every change request inline; one verdict). Do not write
+  your own review checklist in a brief: name the mode, and add only what is specific to this PR
+  (what to verify, what was decided). An agent that cannot load skills (codex, for example) is
+  told to read that skill's `SKILL.md` file by path first.
 - **"Ready" means all three:** an independent review is posted on the PR, every finding is
   answered on the PR, and the repo's full gate passed on the pushed head. Green CI alone is not
   ready. Say "ready" only then, and never merge: merges are the user's.
