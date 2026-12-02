@@ -29,6 +29,7 @@ Every actor has a name and a skill. Use these names in briefs, tab labels and re
 | **Shepherd** | runs plan, build, review, merge; this skill | mid, top | `shepherd` |
 | **Digger** | follows instructions; writes code and tests | mid, mid | `digger` |
 | **Bloodhound** | verifies changes on the PR: is it built right | mid, high | `bloodhound` |
+| **Clown** | opens a reflective conversation with one decision owner | mid, mid | `clown` |
 | **Retriever** | runs the verified change for real and brings back the outcome so Hooman can validate it: is it what was wanted | mid, mid | `retriever` |
 
 Effort is the same ladder on every harness: top = `max`, high = `high`, mid = `medium`.
@@ -86,12 +87,16 @@ The Pointer and Retriever steps are skipped for small work (section 4).
 - **Medium or large, Pointer first:** any behaviour change, any change to a stored data shape,
   more than one subsystem, or anything needing Hooman's decision.
 - When unsure, treat it as medium. Hooman can overrule your sizing either way.
-- **High-impact initiatives** may get several Pointers planning in parallel, each on a different
-  angle, in its own tab. Lay the plans side by side for Hooman and let Hooman pick.
+- **High-impact initiatives** may get several Pointers planning in parallel, each in its own tab
+  and fresh session, none reading the others' plans. Give them the same question when Hooman
+  will choose between the plans, and different angles only to explore. When all have posted,
+  start one more Pointer in compare mode (`pointer/SKILL.md`) with the plans' locations. You do
+  not judge the plans: you start the sessions and collect the output. Hooman reads the
+  comparison and its recommendation, picks, and approves.
 
 ## 5. Who runs on what
 
-- **Tiers.** The Pointer is top tier; you, the Digger, the Bloodhound and the Retriever are mid tier. Fix
+- **Tiers.** The Pointer is top tier; you, the Digger, the Bloodhound, the Retriever and the Clown are mid tier. Fix
   rounds, merges of main and rebases go to a Digger.
 - **Digger and Bloodhound on one PR run different models.** Reviews never run in the pane that
   wrote the change. `models.md` says which pairings it supports.
@@ -127,7 +132,8 @@ Every brief has:
    Hooman's approval, no gate unless told, no clinical-content commit without approval.
 7. Where the result goes: commits pushed to the PR; findings and replies on the PR.
 8. The exact last line to print, containing a SHA or URL, so you can tell it finished.
-9. "If two rules or two behaviours cannot both hold: stop and ask in your tab."
+9. For peer reflection, read the question and reply directly to the named Clown using the Herdr pane checks in section 7. You own the decision. Record a changed plan on the ticket or a review finding through the existing PR review process.
+10. "If two rules or two behaviours cannot both hold: stop and ask in your tab."
 
 Write the brief to the worktree (`.tmp/handoffs/` is fine for briefs; it is not fine for
 results anyone needs later), then prompt the agent to read it in full.
@@ -172,7 +178,7 @@ ticket or the PR, never in a file.
 
 ## 9. Questions and decisions
 
-- **Agent questions go to Hooman in the agent's tab.** Tell Hooman the tab name and a one-line
+- **Questions requiring human judgment go to Hooman in the agent's tab.** Tell Hooman the tab name and a one-line
   gist. Never approve on Hooman's behalf.
 - **If you disagree with an agent's recommendation, say so in that agent's tab before sending
   Hooman there.** "Go with your reco" must have one meaning.
@@ -181,6 +187,21 @@ ticket or the PR, never in a file.
   that was not already asked for. Give your recommendation with the question.
 - When Hooman corrects how you work, write the rule down where it lasts (the repo's `AGENTS.md`
   through a PR, or the relevant skill) and apply it to the work in flight in the same turn.
+
+### Opening a Clown conversation
+
+At a normal handoff, you or an actor may spot a proposed solution replacing the user’s goal,
+a recurring fix, or evidence at odds with the plan. Name the decision and its owner. Skip
+automatic reflection for small tickets. For others, initiate one conversation when warranted.
+Open a second only for fresh evidence; Hooman can explicitly request more. Keep at most one
+live Clown per ticket. Count conversations in your wave state and carry the count into handoff.
+
+Use the section 7 launch routine and models.md. Start a fresh session per decision thread.
+Give Clown a reflection brief: skill path, ticket, original goal, concrete example, decision
+artifact, owner’s live agent name, and the Clown and Shepherd return addresses. The reflection
+brief replaces the build/review brief. The owner can be Shepherd. Keep running the wave while
+the pair exchanges questions in the same sessions. Retain the owner’s pane through the exchange.
+Close your Clown tab after its completion signal and settled status.
 
 ## 10. What lasts and what does not
 

@@ -18,9 +18,11 @@ responsible for what the plan says.
   one subsystem, anything needing a decision from Hooman.
 - **Not needed:** a quick fix or short change where the Shepherd can write the brief directly.
   If you are asked to plan one of those, say so and hand it back.
-- **Parallel planning:** for a high-impact initiative the Shepherd may start several Pointers on
-  different angles. Each posts its plan on the ticket under its own heading. The Shepherd lays
-  the differences side by side for Hooman, who picks.
+- **Parallel planning:** for a high-impact initiative the Shepherd may start several Pointers.
+  Each plans alone, never reads the others' plans, and posts its plan on the ticket under its own
+  heading. The Shepherd then starts one more Pointer in compare mode (below) and does not judge
+  the plans itself. Several Pointers get the same question when Hooman will choose between the
+  plans, and different angles only when the aim is to explore.
 
 ## The routine
 
@@ -56,6 +58,23 @@ responsible for what the plan says.
      task N", a step that says what to do without saying how, or a name no task defines.
    - *Consistency:* a name, type or signature used in a later task matches the task that
      defines it.
+
+## Compare mode
+
+When the Shepherd names this mode you are a fresh Pointer that wrote none of the plans in front
+of you. Read the ticket, the repo's `AGENTS.md` and every plan, then post one comment on the
+ticket:
+
+1. **Where they agree.**
+2. **Where they differ**, and for each difference what it costs the people who use the product
+   and which repo rule it meets or breaks. A real example for each.
+3. **A recommended plan**, naming what it takes from each plan. If none is good enough, say so
+   and say what is missing; do not stitch a weak plan together.
+4. **What is Hooman's to decide**, with your recommendation.
+
+Do not rewrite the plans or write a new one beyond the recommendation. End with exactly:
+`COMPARISON READY <ticket>: waiting for Hooman's pick`, then stop. Hooman picks and approves; the
+Shepherd relays it.
 
 ## Where the plan goes
 

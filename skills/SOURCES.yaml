@@ -189,6 +189,12 @@ skills:
     version: 1
     sha256: "7e2fa5f052ed8572bbe892d4c1baeea80ba8659d0b72e6432bfd7e8fb98abc0c"
     file_count: 1
+  - name: clown
+    path: "clown"
+    collection: "local"
+    version: 1
+    sha256: "c418dfeec372bcc118e589afa81369ed206219401fd89398fa102d4115a11eff"
+    file_count: 1
   - name: codex
     path: "codex"
     collection: "local"
@@ -352,8 +358,8 @@ skills:
   - name: pointer
     path: "pointer"
     collection: "local"
-    version: 3
-    sha256: "3d4ee991f124286cc4eb4a8ae9d890c76af7d4601f83a4d224a46654d8b1e73e"
+    version: 4
+    sha256: "9c37a8512188f6694d07c997d35542bf59b8fab31eb1eb804e9b3792a7c2b965"
     file_count: 1
   - name: pre-mortem
     path: "pre-mortem"
@@ -475,8 +481,8 @@ skills:
   - name: shepherd
     path: "shepherd"
     collection: "local"
-    version: 3
-    sha256: "a7a9b9579914a322a930e1df5cff60a899d98c2c827116f0549880d0d428d181"
+    version: 5
+    sha256: "e655ff8ab856c5d3303aa814b4ae12144b1e50ab634d2b5dd15ef2d4f0fc077b"
     file_count: 2
   - name: ship-learn-next
     path: "ship-learn-next"
