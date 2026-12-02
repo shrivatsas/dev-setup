@@ -179,8 +179,8 @@ skills:
     path: "brainstorming"
     collection: "obra/superpowers-skills"
     upstream: "https://github.com/obra/superpowers-skills/tree/main/skills/collaboration/brainstorming"
-    version: 2
-    sha256: "4dbd1b0ee5c92e4ca0ab5e6f8f3b5e2c63a4d124cef839755900646263ee8839"
+    version: 3
+    sha256: "e5e65d885490d7d1c507cd094ed4e908c8ca8d39c97f6fff985729ef6c83de36"
     file_count: 8
   - name: caveman
     path: "caveman"
@@ -441,8 +441,8 @@ skills:
   - name: retriever
     path: "retriever"
     collection: "local"
-    version: 2
-    sha256: "1f9f6e228666c5a87262c56062048f84442f92d540306944be0ef666eca2668c"
+    version: 3
+    sha256: "a8c3b410b27c756b5574d1fb0706631fad756ef2bfe8e3cf878764acc83afa43"
     file_count: 1
   - name: reviewing-pr-fixes
     path: "reviewing-pr-fixes"
@@ -481,8 +481,8 @@ skills:
   - name: shepherd
     path: "shepherd"
     collection: "local"
-    version: 6
-    sha256: "6000f92c082ead2969578e9a9aee0b6c5843bedd0435bbda100acd9914311cc1"
+    version: 7
+    sha256: "3c3a784a84a812d99b0bf1d4448eca3be2847767502a162c10f4096cb8fc987a"
     file_count: 2
   - name: ship-learn-next
     path: "ship-learn-next"
