@@ -1,6 +1,6 @@
 # Herdr CLI reference
 
-Reference for the `orchestrate` skill. The installed `herdr` binary is the authority for syntax.
+Reference for the `shepherd` skill. The installed `herdr` binary is the authority for syntax.
 
 
 Herdr organizes terminals into workspaces, tabs, and panes, recognizes coding agents running inside panes, and exposes the current session through the `herdr` CLI.

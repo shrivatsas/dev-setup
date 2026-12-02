@@ -12,4 +12,4 @@ earlier round or another conversation.
 Check the branch out and read it from the working tree. Do not review file-by-file through
 the forge API.
 
-Follow `reviewing-changes` in review mode. Post each change request as an inline comment.
+Follow `bloodhound` in review mode. Post each change request as an inline comment.

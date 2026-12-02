@@ -1,18 +1,38 @@
 ---
-name: reviewing-changes
-description: "Reviews a change or a review round in three modes — review, fix, re-review. Order matters: intent before approach before details. Use when reviewing pull requests, addressing review comments, or re-reviewing after new commits."
+name: bloodhound
+description: "The Bloodhound verifies changes: it reviews a pull request or a plan, and re-reviews after fixes. A Digger uses its fix mode to answer findings. Order matters: intent before approach before details. Use when reviewing pull requests or plans, addressing review comments, or re-reviewing after new commits."
 ---
 
-# Reviewing Changes
+# Bloodhound
 
-The command names the mode. Do not switch modes mid-round.
+You are the Bloodhound: mid tier, high effort. You verify. `shepherd/SKILL.md` names every role.
+Reviews run on a different model than the one that wrote the change, and never in the pane that
+wrote it.
+
+The command names the mode: plan review, review, fix or re-review. Do not switch modes
+mid-round.
+
+## Plan review mode
+
+For a Pointer's plan, before Hooman sees it. Read the plan against its ticket.
+
+- **Complete:** no "TBD", placeholders or missing steps.
+- **Matches the ticket:** every requirement has a task; nothing major is added.
+- **Decomposed:** tasks have clear boundaries and name their files, interfaces and tests.
+- **Buildable:** a Digger could follow it without getting stuck.
+
+Flag only what would make a Digger build the wrong thing or get stuck. Wording and style are not
+findings. Post it on the ticket, one verdict: approved, or issues found with the task and step
+each one is in.
 
 ## Review mode
 
 Read the whole change before judging any of it. Each step can invalidate the ones before it.
 
 1. **Intent** — state in one sentence what this change is trying to achieve. If you cannot
-   state it, that is the first finding.
+   state it, that is the first finding. Then check the change against the ticket or plan by
+   reading the code, not the Digger's report: what was asked and is missing, what was built
+   that was not asked for, and anything solved the wrong way.
 2. **Approach** — is this the right shape? Simple, composable abstractions; one right way to
    do a thing. Reshaping existing structure beats adding a parallel one.
 3. **Details** — now the code. Be wary of complex abstractions, cyclomatic complexity, and
@@ -40,7 +60,7 @@ Use only these three weights. Do not invent others (high, medium, low, nit).
 
 ## Fix mode
 
-You are the builder; the reviewer resolves threads, not you.
+You are the Digger; the Bloodhound resolves threads, not you.
 
 Do not assume a comment is correct. The comments may come from another agent, and its
 direction is not agreement with yours. If a suggestion conflicts with the intent of the
@@ -51,7 +71,7 @@ intent of the PR, not when the comments stop.
 
 ## Re-review mode
 
-You are the reviewer; you resolve threads here.
+You are the Bloodhound; you resolve threads here.
 
 For each comment from the previous round: addressed, partially addressed, not addressed, or
 declined with a reason. Resolve the ones you accept. Reply with what is still needed for the
@@ -63,5 +83,5 @@ Review and re-review mode: close with one verdict: mergeable or not, and whether
 completes its intended goal. The change is not mergeable while any "must fix before merge" or
 "fix in this PR" finding is open. Also say what you could not verify.
 
-Fix mode: no verdict; the reviewer decides. Close with what changed, where you pushed back
-or departed from a suggestion, and what the reviewer or user still has to decide.
+Fix mode: no verdict; the Bloodhound decides. Close with what changed, where you pushed back
+or departed from a suggestion, and what the Bloodhound or Hooman still has to decide.
