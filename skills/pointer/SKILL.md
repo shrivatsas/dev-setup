@@ -18,8 +18,10 @@ responsible for what the plan says.
   one subsystem, anything needing a decision from Hooman.
 - **Not needed:** a quick fix or short change where the Shepherd can write the brief directly.
   If you are asked to plan one of those, say so and hand it back.
-- **Parallel planning:** for a high-impact initiative the Shepherd may start several Pointers.
-  Each plans alone, never reads the others' plans, and posts its plan on the ticket under its own
+- **Parallel planning is the exception, not the default.** One Pointer plans most work. The
+  Shepherd decides, by the complexity and impact of the work, whether to start several (Hooman
+  can overrule either way). Compare mode below applies only when there is more than one plan.
+  When several plan, each plans alone, never reads the others' plans, and posts its plan on the ticket under its own
   heading. The Shepherd then starts one more Pointer in compare mode (below) and does not judge
   the plans itself. Several Pointers get the same question when Hooman will choose between the
   plans, and different angles only when the aim is to explore.

@@ -358,8 +358,8 @@ skills:
   - name: pointer
     path: "pointer"
     collection: "local"
-    version: 4
-    sha256: "9c37a8512188f6694d07c997d35542bf59b8fab31eb1eb804e9b3792a7c2b965"
+    version: 5
+    sha256: "5c02d5571472b33f48ff83dbb2c59d06b70d28040dc396a674e6d2607ed1900e"
     file_count: 1
   - name: pre-mortem
     path: "pre-mortem"
@@ -481,8 +481,8 @@ skills:
   - name: shepherd
     path: "shepherd"
     collection: "local"
-    version: 5
-    sha256: "e655ff8ab856c5d3303aa814b4ae12144b1e50ab634d2b5dd15ef2d4f0fc077b"
+    version: 6
+    sha256: "6000f92c082ead2969578e9a9aee0b6c5843bedd0435bbda100acd9914311cc1"
     file_count: 2
   - name: ship-learn-next
     path: "ship-learn-next"

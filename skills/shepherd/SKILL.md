@@ -87,8 +87,10 @@ The Pointer and Retriever steps are skipped for small work (section 4).
 - **Medium or large, Pointer first:** any behaviour change, any change to a stored data shape,
   more than one subsystem, or anything needing Hooman's decision.
 - When unsure, treat it as medium. Hooman can overrule your sizing either way.
-- **High-impact initiatives** may get several Pointers planning in parallel, each in its own tab
-  and fresh session, none reading the others' plans. Give them the same question when Hooman
+- **One Pointer is the default.** Several Pointers planning in parallel is a judgement call by
+  the complexity and impact of the work, not a rule for any size class; Hooman can overrule it
+  either way. When you do, each runs in its own tab and fresh session, none reading the others'
+  plans. Give them the same question when Hooman
   will choose between the plans, and different angles only to explore. When all have posted,
   start one more Pointer in compare mode (`pointer/SKILL.md`) with the plans' locations. You do
   not judge the plans: you start the sessions and collect the output. Hooman reads the
