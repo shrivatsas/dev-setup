@@ -70,11 +70,12 @@ The Pointer and Retriever steps are skipped for small work (section 4).
   review is structured. Do not write your own review checklist in a brief: name the mode, and add
   only what is specific to this PR. An agent that cannot load skills (codex, for example) is told
   to read that skill's `SKILL.md` file by path first.
-- **"Ready" means all three:** an independent review is posted on the PR, every finding is
+- **"Verified" means all three:** an independent review is posted on the PR, every finding is
   answered on the PR, and the repo's full gate passed on the pushed head. Green CI alone is not
-  ready. Say "ready" only then, and never merge: merges are Hooman's. "Ready" means verified.
-  For medium and large work, ask the Retriever to present a ready PR before Hooman is asked
-  to validate it; validation is Hooman's, and it comes before the merge.
+  verified. For medium and large work, a verified PR is when you start the Retriever.
+- **"Ready" means verified, plus the Retriever's presentation posted for the pushed head
+  (medium and large work only).** Only then ask Hooman to validate. Validation is Hooman's and
+  comes before the merge. Never merge: merges are Hooman's.
 - **Diggers and the Shepherd never resolve threads.** The Digger replies with the fix SHA and
   leaves the thread open; the Bloodhound verifies and resolves its own.
 
@@ -158,7 +159,9 @@ herdr pane read <pane> --source recent-unwrapped --lines 60
   invent flags. For codex, `set -gx CODEX_HOME ~/.codex-accounts/<account>` in the pane first.
 - A new claude tab that shows a login screen was started without `CLAUDE_CONFIG_DIR`. Close it
   and start again with the variable set first.
-- After `agent prompt`, check the status is `working`. If the text sits unsent, send `enter`.
+- Use `agent prompt ... --wait --timeout <ms>`: it already sends Enter and waits for the agent to
+  start working. Never send `enter` yourself. If the wait stalls or times out, run `agent get`
+  and `pane read` before any input; a timeout does not prove the prompt was not delivered.
 - **Before prompting an agent, read its pane.** If Hooman has typed something there that is not
   sent, do not prompt: your text would be appended to theirs.
 - Wait on agent status or on a file or SHA appearing. Do not match pane text that your own
@@ -228,13 +231,13 @@ Close your Clown tab after its completion signal and settled status.
 ## 12. Before you call a PR ready (checklist)
 
 - [ ] Pushed head is the reviewed head, or later commits are named as unreviewed.
-- [ ] An independent review, by a different model than the Digger, is posted on the PR.
+- [ ] Verified (section 3): an independent review, by a different model than the Digger, is posted on the PR.
 - [ ] Every finding has a reply on the PR with a fix SHA or a reasoned pushback.
 - [ ] The full gate passed in one run on the pushed head; the log path is noted.
 - [ ] The PR merges cleanly with main, or main has been merged in and that merge was reviewed.
 - [ ] The PR description states what it does, what the user sees, counts that are current, and
       what is not verified.
-- [ ] Medium or large work: the Retriever's presentation is posted on the PR for the pushed head,
+- [ ] Medium or large work, once verified: the Retriever's presentation is posted on the PR for the pushed head,
       and Hooman has been asked to validate it.
 - [ ] Stacked PRs: the base is named, and the order of merging is stated.
 

@@ -132,7 +132,10 @@ Wait for the user's response. If they request changes, make them and re-run the 
 
 **Implementation:**
 
-- Invoke the pointer skill to create a detailed implementation plan
+- The pointer plans from a ticket and posts the plan there. If the approved design has no ticket
+  yet, create one in the repo's tracker first (ask the user if `AGENTS.md` names none), with the
+  spec's path in its description.
+- Invoke the pointer skill with the ticket and the spec path to create a detailed implementation plan
 - Do NOT invoke any other skill. pointer is the next step.
 
 ## Key Principles

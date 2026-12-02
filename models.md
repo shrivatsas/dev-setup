@@ -15,6 +15,7 @@ this file says what the tiers mean.
 | Shepherd (orchestrates) | mid | `max` |
 | Digger (builds) | mid | `medium` |
 | Bloodhound (verifies) | mid | `high` |
+| Clown (reflective questions) | mid | `medium` |
 | Retriever (presents for validation) | mid | `medium` |
 
 Effort is the same ladder on every harness: `low`, `medium`, `high`, `xhigh`, `max`.

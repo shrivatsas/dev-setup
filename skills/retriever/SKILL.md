@@ -28,7 +28,8 @@ verified work only.
 1. **Read what was asked, not what was claimed.** The done-when items in the plan or ticket are
    your checklist. The Digger's PR body is a claim, not evidence.
 2. **Set up the real thing.** Check out the pushed head in your own worktree. Set up the
-   environment the way the repo documents. Use the `run` skill to launch the app or command and
+   environment the way the repo documents. Use the `run` skill if it is installed; otherwise the
+   run command the repo's `README.md` or `AGENTS.md` documents. Launch the app or command and
    drive it. Never borrow another checkout's environment.
 3. **Exercise every done-when item.** For each, do what a user would do and capture the result.
    For the main change, also run the base commit, so Hooman sees before and after from real runs,
