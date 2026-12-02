@@ -358,8 +358,8 @@ skills:
   - name: pointer
     path: "pointer"
     collection: "local"
-    version: 5
-    sha256: "5c02d5571472b33f48ff83dbb2c59d06b70d28040dc396a674e6d2607ed1900e"
+    version: 6
+    sha256: "23e74c3a39a04b4cdcc37fe352c841370b31d928801d735ca33be841f8d45dae"
     file_count: 1
   - name: pre-mortem
     path: "pre-mortem"
