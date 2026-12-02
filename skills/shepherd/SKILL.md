@@ -50,8 +50,8 @@ Every piece of work follows the same path. There is no second, local-only path.
 ```
 size ──> [Pointer plans] ──> Hooman approves ──> Digger builds on a branch ──> draft PR
      ──> Bloodhound reviews ON the PR ──> Digger fix round (reply with the SHA)
-     ──> Bloodhound re-reviews ──> gate ──> "ready" ──> [Retriever presents]
-     ──> Hooman validates ──> Hooman merges
+     ──> Bloodhound re-reviews ──> gate ──> "verified" ──> [Retriever presents]
+     ──> "ready" ──> Hooman validates ──> Hooman merges
           └─ "not what I wanted" ──> Digger fix round ──> verify again
 ```
 
@@ -150,7 +150,7 @@ See `herdr.md` for the full CLI. Label each tab with the role and the ticket, fo
 herdr tab create --workspace <ws> --label <role>-<ticket> --cwd <worktree> --no-focus   # read pane id from JSON
 herdr pane run <pane> "set -gx CLAUDE_CONFIG_DIR ~/.claude-accounts/<account>"          # before starting claude
 herdr agent start <name> --kind claude --pane <pane> -- --model <model> --effort <effort>
-herdr agent prompt <name> "Read <brief path> in full and do exactly what it says."
+herdr agent prompt <name> "Read <brief path> in full and do exactly what it says." --wait --timeout <ms>
 herdr agent get <name>                                                                  # status
 herdr pane read <pane> --source recent-unwrapped --lines 60
 ```
@@ -159,8 +159,8 @@ herdr pane read <pane> --source recent-unwrapped --lines 60
   invent flags. For codex, `set -gx CODEX_HOME ~/.codex-accounts/<account>` in the pane first.
 - A new claude tab that shows a login screen was started without `CLAUDE_CONFIG_DIR`. Close it
   and start again with the variable set first.
-- Use `agent prompt ... --wait --timeout <ms>`: it already sends Enter and waits for the agent to
-  start working. Never send `enter` yourself. If the wait stalls or times out, run `agent get`
+- Use `agent prompt ... --wait --timeout <ms>`: it already sends Enter, then waits for the first
+  settled state (`idle`, `done` or `blocked`) after the agent has been active. Never send `enter` yourself. If the wait stalls or times out, run `agent get`
   and `pane read` before any input; a timeout does not prove the prompt was not delivered.
 - **Before prompting an agent, read its pane.** If Hooman has typed something there that is not
   sent, do not prompt: your text would be appended to theirs.
