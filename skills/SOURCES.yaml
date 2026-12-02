@@ -339,6 +339,12 @@ skills:
     version: 1
     sha256: "833e54ac2b471107c999d8feaa8b3b48a98c6d5dc65bf1e808a075381b3eccf2"
     file_count: 1
+  - name: orchestrate
+    path: "orchestrate"
+    collection: "local"
+    version: 1
+    sha256: "59df4eaf08a9e21cf81326737c25a1d5dfb9504631f27ae89b99aea55105ec5d"
+    file_count: 3
   - name: pict-test-designer
     path: "pict-test-designer"
     collection: "local"
