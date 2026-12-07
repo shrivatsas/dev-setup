@@ -1,7 +1,7 @@
 # How this skill was tested
 
-Campaign run 2026-01 on the `guideline-studio` suite (133 test files, JavaScript/PostgreSQL
-clinical guideline review app) with 8 live model calls, model `deepseek/deepseek-v4.1-flash`,
+Campaign run 2026-01 on a private product's suite (133 test files, a JavaScript/PostgreSQL
+web app) with 8 live model calls, model `deepseek/deepseek-v4.1-flash`,
 no tools on the tested agents (`pi --print --no-tools`, isolated cwd, skill passed only via
 appended system prompt). Method: `testing-skills-with-subagents` (RED / ground truth / GREEN /
 REFACTOR).

@@ -62,8 +62,9 @@ around a failing tool, hook or check; fix it the documented way or stop.
 
 ## Verification
 
-- Run focused tests while iterating. The full gate runs one at a time across the machine; if
-  another holds it, wait. Send long output to `.tmp/logs/` and read only the final lines.
+- Run focused tests while iterating. Run the repo's full gate (the one in `AGENTS.md`) only when
+  your brief says so. It runs one at a time across the machine; if another holds
+  it, wait. Send long output to `.tmp/logs/` and read only the final lines.
 - A timeout under load is a load result: rerun that scope alone and record both.
 - Validation is separate from tests: state what the user of the product now sees, with a real
   before/after example. This is your claim; for medium and large work the Retriever demonstrates

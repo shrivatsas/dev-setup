@@ -68,8 +68,7 @@ The Pointer and Retriever steps are skipped for small work (section 4).
 - **Reviews, fix rounds and re-reviews follow `bloodhound/SKILL.md`**, in its review, fix and
   re-review modes (and plan review for a Pointer's plan). It is the one definition of how a
   review is structured. Do not write your own review checklist in a brief: name the mode, and add
-  only what is specific to this PR. An agent that cannot load skills (codex, for example) is told
-  to read that skill's `SKILL.md` file by path first.
+  only what is specific to this PR (section 6).
 - **"Verified" means all three:** an independent review is posted on the PR, every finding is
   answered on the PR, and the repo's full gate passed on the pushed head. Green CI alone is not
   verified. For medium and large work, a verified PR is when you start the Retriever.
@@ -128,23 +127,26 @@ The Pointer and Retriever steps are skipped for small work (section 4).
 
 An agent knows only what its brief says. A rule it was not pointed to is a rule it will miss.
 
-Every brief has:
-1. The role and the skill to follow (`digger`, `bloodhound`, `pointer`, `retriever`), by name
-   and path.
-2. The goal and the branch, head SHA and PR number; for a review or fix round, its round number.
-3. What is already ruled out or decided, with Hooman's words where Hooman decided it.
-4. For medium and large work, the approved plan, linked from the ticket. For small work, the
-   short brief is the whole instruction.
-5. **The specific `AGENTS.md` rules that apply to this task, named.** For example: a merge that
-   meets stored data in an old shape must name "Replacing interfaces and data: no translators;
-   rewrite stored data to the new shape". Do not write "keep both behaviours" where a rule
-   forbids keeping both.
-6. What it must not do: no merge, no thread resolving, no model or provider calls without
-   Hooman's approval, no gate unless told, no reviewed-content commit without approval.
-7. Where the result goes: commits pushed to the PR; findings and replies on the PR.
-8. The last line to print, by its name in the table in section 7. Never invent a line in a brief.
-9. For peer reflection, read the question and reply directly to the named Clown using the Herdr pane checks in section 7. You own the decision. Record a changed plan on the ticket or a review finding through the existing PR review process.
-10. "If two rules or two behaviours cannot both hold: stop and ask in your tab."
+A brief points; it does not copy. The role skill holds how the role works, what it must not do,
+where its results go and its last line. The repo's `AGENTS.md` holds the gate command. A brief
+that restates them makes a second source that drifts. Aim for 15 lines or fewer.
+
+Every brief has, in this order:
+1. This opening line, for every harness: "You have not read the skill. Read `<absolute path to
+   the role's SKILL.md>` now; do not work from this brief alone."
+2. The ticket, PR number, branch and head SHA; for a review or fix round, its round number and
+   mode.
+3. What is already ruled out or decided, with Hooman's words where Hooman decided it. For medium
+   and large work, a link to the approved plan on the ticket. For small work, the short task.
+4. **The `AGENTS.md` rules that apply to this task, by heading.** For example: a merge that
+   meets stored data in an old shape names "Replacing interfaces and data". Never write "keep
+   both behaviours" where a rule forbids keeping both.
+5. The files this agent owns. Another agent working on them at the same time is a conflict.
+6. For peer reflection only: the named Clown to reply to (section 9).
+
+A brief never lists gate commands, "must not" rules, attribution instructions, the last line to
+print, or a restatement of the skill. The gate is the one in `AGENTS.md`; if the repo has none,
+ask Hooman to add it there rather than putting it in briefs.
 
 Write the brief to the worktree (`.tmp/handoffs/` is fine for briefs; it is not fine for
 results anyone needs later), then prompt the agent to read it in full.
@@ -173,8 +175,16 @@ herdr pane read <pane> --source recent-unwrapped --lines 60
   found"). Resume it yourself in that pane: set `CLAUDE_CONFIG_DIR` (or `CODEX_HOME`) to the account
   the session started on, then resume by its id.
 - Use `agent prompt ... --wait --timeout <ms>`: it already sends Enter, then waits for the first
-  settled state (`idle`, `done` or `blocked`) after the agent has been active. Never send `enter` yourself. If the wait stalls or times out, run `agent get`
-  and `pane read` before any input; a timeout does not prove the prompt was not delivered.
+  settled state (`idle`, `done` or `blocked`) after the agent has been active. Never send `enter`
+  yourself. A timeout does not prove the prompt was not delivered.
+- **No loops, no sleeps.** Never write a `while`/`until` loop, a `sleep`, or repeated
+  `agent get` calls to wait.
+  - Status of everything at once: one `herdr agent list`, not one `agent get` per agent.
+  - Waiting on several agents: start one `herdr agent wait <name> --timeout <ms>` per agent as a
+    background command. The harness wakes you when any of them exits; then read that agent's
+    last line.
+  - On a timeout: one `agent get` and one `pane read`. Still `working`: wait again. Escalate to
+    Hooman only when it is `blocked`, `unknown`, or shows the same point twice in a row.
 - **Before prompting an agent, read its pane.** If Hooman has typed something there that is not
   sent, do not prompt: your text would be appended to theirs.
 - Wait on agent status, then look for the agent's last line (below). Do not match pane text that
@@ -206,7 +216,9 @@ BLOCKED <ticket>: <reason>           any agent: cannot go on, stopped
 
 `<ticket>` is the tracker's id (section 8). No decoration and no variants: not
 `DIGGER DONE PR 30 HEAD`, not `**PLAN READY**`, not a suffix such as `: waiting for approval`.
-A line that is not in this table is not a finished signal; read the pane and ask the agent.
+Briefs never state these lines; each role skill does. An agent that settles without one of its
+lines did not follow its skill: treat the round as `NEEDS CONTEXT`, close the tab, and start a
+fresh session with the same brief.
 
 Find it in the pane by the ticket id, so the table in a brief or skill never matches:
 

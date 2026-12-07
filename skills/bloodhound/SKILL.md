@@ -12,6 +12,10 @@ wrote it.
 The command names the mode: plan review, review, fix or re-review. Do not switch modes
 mid-round.
 
+You never merge, never push code, and never make live model or provider calls without Hooman's
+explicit approval. Run the repo's full gate only when your brief says so. Findings and verdicts
+go on the PR (or the ticket for a plan), never only in chat or a local file.
+
 ## Plan review mode
 
 For a Pointer's plan, before Hooman sees it. Read the plan against its ticket.
