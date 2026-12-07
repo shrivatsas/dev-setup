@@ -23,7 +23,7 @@ For a Pointer's plan, before Hooman sees it. Read the plan against its ticket.
 
 Flag only what would make a Digger build the wrong thing or get stuck. Wording and style are not
 findings. Post it on the ticket, one verdict: approved, or issues found with the task and step
-each one is in.
+each one is in. Then print `VERDICT <ticket> <approved|not> open=<n> findings=<n>`.
 
 ## Review mode
 
@@ -58,6 +58,17 @@ Each finding states three things:
 
 Use only these three weights. Do not invent others (high, medium, low, nit).
 
+### Rounds converge
+
+Your brief names the round. A round is one review or re-review. In rounds 1 and 2, raise every
+finding. From round 3, a finding you did not raise before is a follow-up unless it is either:
+
+- **must fix before merge**: a real bug blocks the merge whichever round finds it; or
+- **on a line the previous fix changed**: the fix introduced it. Cite that line.
+
+Everything else goes in the follow-up list with the ticket to file. The Shepherd stops the loop
+after round 4 (`shepherd/SKILL.md`, section 3), so say plainly in round 4 what still blocks.
+
 ## Fix mode
 
 You are the Digger; the Bloodhound resolves threads, not you.
@@ -81,7 +92,9 @@ rest. Re-run review mode on any new commits added since.
 
 Review and re-review mode: close with one verdict: mergeable or not, and whether the change
 completes its intended goal. The change is not mergeable while any "must fix before merge" or
-"fix in this PR" finding is open. Also say what you could not verify.
+"fix in this PR" finding is open. Also say what you could not verify. Then print
+`VERDICT <ticket> <mergeable|not> open=<n> findings=<n>` exactly as in the last-line table in `shepherd/SKILL.md` (section 7):
+`open` counts threads still unresolved after this round, `findings` the new ones this round.
 
 Fix mode: no verdict; the Bloodhound decides. Close with what changed, where you pushed back
 or departed from a suggestion, and what the Bloodhound or Hooman still has to decide.

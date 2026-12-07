@@ -23,4 +23,5 @@ Close early when the owner can give a grounded rationale, change the decision, o
 concrete check. Also close if the questions start repeating. At the cap, leave any open
 assumption with its owner. The owner records consequential changes on the existing ticket
 or PR and brings decisions requiring human judgment to Shepherd. Keep the conversation
-in the agent tabs. Signal completion to Shepherd with the ticket, owner and disposition.
+in the agent tabs. Signal completion to Shepherd with `REFLECTED <ticket> <owner> <disposition>`, exactly as in
+the last-line table in `shepherd/SKILL.md` (section 7).

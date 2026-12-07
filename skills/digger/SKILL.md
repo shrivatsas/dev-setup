@@ -35,7 +35,7 @@ again before you write code.
 - Write the test first where the plan says so, and show it failing before it passes.
 - Live model calls: every call, retry or measurement needs Hooman's explicit approval for that
   run, with an estimate. Stop and ask.
-- Reviewed or clinical content: stop for Hooman's explicit approval before every such commit.
+- Reviewed content: stop for Hooman's explicit approval before every such commit.
   Never fabricate approvals or reviewer decisions.
 - No translators or compatibility paths for an old shape unless Hooman explicitly asks. Rewrite
   stored data to the new shape in the same change and delete the superseded path.
@@ -81,7 +81,7 @@ around a failing tool, hook or check; fix it the documented way or stop.
   after, done-when checklist with evidence, checks run with results, **Concerns** (doubts about
   correctness, or "none"), what is not verified. End with the attribution line for your
   harness. Keep the body current after every push.
-- Print `READY FOR REVIEW <ticket> <PR url>` and stop. That line means "review can start"; the
+- Print `READY FOR REVIEW <ticket> <pr-url>` and stop (exact form: the last-line table in `shepherd/SKILL.md` (section 7)). That line means "review can start"; the
   PR is "ready" only after an independent review is posted on it, its findings are answered
   there and the full gate has passed on the pushed head. If you have concerns, they are in the
   body and the Shepherd reads them first.
@@ -95,5 +95,8 @@ around a failing tool, hook or check; fix it the documented way or stop.
   thread with the fix SHA and the test that covers it, and **leave every thread open**. The
   Bloodhound resolves its own threads after verifying. Then print
   `FIXES PUSHED <ticket> <sha>` and stop.
+- In a merge of main: merge, resolve conflicts by the repo's rules, run the owning tests, push,
+  then print `MERGED MAIN <ticket> <sha>` and stop.
+- Every last line is exactly as written in the last-line table in `shepherd/SKILL.md` (section 7). No other wording.
 - Anything a later session needs goes on the PR or the ticket. `.tmp/` is temporary.
 - Never merge. Merges are Hooman's.

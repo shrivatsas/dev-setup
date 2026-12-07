@@ -11,8 +11,8 @@ this file says what the tiers mean.
 
 | role | tier | effort |
 | --- | --- | --- |
-| Pointer (plans) | top | `max` |
-| Shepherd (orchestrates) | mid | `max` |
+| Pointer (plans) | top | `high` |
+| Shepherd (orchestrates) | mid | `high` |
 | Digger (builds) | mid | `medium` |
 | Bloodhound (verifies) | mid | `high` |
 | Clown (reflective questions) | mid | `medium` |
@@ -27,12 +27,11 @@ Effort is the same ladder on every harness: `low`, `medium`, `high`, `xhigh`, `m
 | claude | `claude-fable-5-2`; `claude-opus-5-5` as the second choice | `claude-sonnet-5-5` | `--effort <level>` |
 | codex | `gpt-6.2-astra` | `gpt-6.2-sol` | `-c model_reasoning_effort=<level>` |
 | pi | none | `deepseek/deepseek-v4.1-flash`, `meta/muse-spark-1.3` | `--thinking <level>` |
-| agy | `gemini-4-neon-high` | `gemini-4-neon-high` | the effort is in the id; `--effort` also exists |
+| agy | `gemini-4-neon` | `gemini-4-neon` | `--model gemini-4-neon-<level>` (`low`, `medium`, `high`, `xhigh`); `--effort <level>` also exists |
 
 - **pi:** use the `commandcode` provider first; use `openrouter` when commandcode is out of
   capacity. Both list both ids. `meta/muse-spark-1.3-contributor` also exists on commandcode.
-- **agy:** `gemini-4-neon-high` is the only id found, so its top and mid tier are the same
-  model, and a Digger and a Bloodhound cannot both run on agy.
+- **agy:** `gemini-4-neon` is used for both top and mid tiers (pick effort via `-low`, `-medium`, `-high`, `-xhigh`), so a Digger and a Bloodhound cannot both run on agy.
 - **Digger and Bloodhound on one PR run different models**, and never in the pane that wrote the
   change. Pairings that satisfy this: a claude Digger with a pi or codex Bloodhound; a codex
   Digger with a claude or pi Bloodhound.
@@ -73,7 +72,7 @@ Ids verified against the harnesses' own listings where that is possible:
 A pane's model is fixed when the agent starts, so pick the model when you start it:
 
 ```bash
-herdr agent start pointer --kind claude --pane wN:p4Y -- --model claude-fable-5-2 --effort max
+herdr agent start pointer --kind claude --pane wN:p4Y -- --model claude-fable-5-2 --effort high
 herdr agent start digger  --kind claude --pane wN:p4Y -- --model claude-sonnet-5-5 --effort medium
 herdr agent start digger  --kind codex  --pane wN:p4Y -- -m gpt-6.2-sol -c model_reasoning_effort=medium
 herdr agent start hound   --kind pi     --pane wN:p4Y -- --provider commandcode --model deepseek/deepseek-v4.1-flash --thinking high

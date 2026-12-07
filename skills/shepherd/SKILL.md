@@ -25,8 +25,8 @@ Every actor has a name and a skill. Use these names in briefs, tab labels and re
 | Actor | Role | Tier, effort | Skill |
 | --- | --- | --- | --- |
 | **Hooman** | the human on the loop: decides, approves, merges | | none |
-| **Pointer** | plans medium and large work; may use subagents for research, debugging, triage; several can plan in parallel on high-impact initiatives | top, top | `pointer` |
-| **Shepherd** | runs plan, build, review, merge; this skill | mid, top | `shepherd` |
+| **Pointer** | plans medium and large work; may use subagents for research, debugging, triage; several can plan in parallel on high-impact initiatives | top, high | `pointer` |
+| **Shepherd** | runs plan, build, review, merge; this skill | mid, high | `shepherd` |
 | **Digger** | follows instructions; writes code and tests | mid, mid | `digger` |
 | **Bloodhound** | verifies changes on the PR: is it built right | mid, high | `bloodhound` |
 | **Clown** | opens a reflective conversation with one decision owner | mid, mid | `clown` |
@@ -76,6 +76,14 @@ The Pointer and Retriever steps are skipped for small work (section 4).
 - **"Ready" means verified, plus the Retriever's presentation posted for the pushed head
   (medium and large work only).** Only then ask Hooman to validate. Validation is Hooman's and
   comes before the merge. Never merge: merges are Hooman's.
+- **Review rounds converge.** A round is one Bloodhound review or re-review. From round 3 the
+  Bloodhound raises only new findings that are "must fix before merge" or that sit on lines the
+  previous fix changed; anything else is a follow-up (`bloodhound/SKILL.md`). Track the
+  `open=<n>` count from each `VERDICT` line. Stop the loop when round 4 is not mergeable, or
+  when the open count has not fallen for two rounds in a row. There is no round 5 on the same
+  plan: re-size instead. A Digger merges main, a fresh Pointer revises the plan against what the
+  rounds found, and Hooman decides. Record the per-round open counts on the ticket when the loop
+  stops, with the re-size.
 - **Diggers and the Shepherd never resolve threads.** The Digger replies with the fix SHA and
   leaves the thread open; the Bloodhound verifies and resolves its own.
 
@@ -123,7 +131,7 @@ An agent knows only what its brief says. A rule it was not pointed to is a rule 
 Every brief has:
 1. The role and the skill to follow (`digger`, `bloodhound`, `pointer`, `retriever`), by name
    and path.
-2. The goal and the branch, head SHA and PR number.
+2. The goal and the branch, head SHA and PR number; for a review or fix round, its round number.
 3. What is already ruled out or decided, with Hooman's words where Hooman decided it.
 4. For medium and large work, the approved plan, linked from the ticket. For small work, the
    short brief is the whole instruction.
@@ -132,9 +140,9 @@ Every brief has:
    rewrite stored data to the new shape". Do not write "keep both behaviours" where a rule
    forbids keeping both.
 6. What it must not do: no merge, no thread resolving, no model or provider calls without
-   Hooman's approval, no gate unless told, no clinical-content commit without approval.
+   Hooman's approval, no gate unless told, no reviewed-content commit without approval.
 7. Where the result goes: commits pushed to the PR; findings and replies on the PR.
-8. The exact last line to print, containing a SHA or URL, so you can tell it finished.
+8. The last line to print, by its name in the table in section 7. Never invent a line in a brief.
 9. For peer reflection, read the question and reply directly to the named Clown using the Herdr pane checks in section 7. You own the decision. Record a changed plan on the ticket or a review finding through the existing PR review process.
 10. "If two rules or two behaviours cannot both hold: stop and ask in your tab."
 
@@ -159,14 +167,53 @@ herdr pane read <pane> --source recent-unwrapped --lines 60
   invent flags. For codex, `set -gx CODEX_HOME ~/.codex-accounts/<account>` in the pane first.
 - A new claude tab that shows a login screen was started without `CLAUDE_CONFIG_DIR`. Close it
   and start again with the variable set first.
+- **Never run the base `claude` or `codex` profile**, for a start, a resume or a restore. Every
+  session runs on one of Hooman's named accounts. herdr's restore after a restart re-runs
+  `claude --resume <id>` in a fresh shell without the account variable, and fails ("No conversation
+  found"). Resume it yourself in that pane: set `CLAUDE_CONFIG_DIR` (or `CODEX_HOME`) to the account
+  the session started on, then resume by its id.
 - Use `agent prompt ... --wait --timeout <ms>`: it already sends Enter, then waits for the first
   settled state (`idle`, `done` or `blocked`) after the agent has been active. Never send `enter` yourself. If the wait stalls or times out, run `agent get`
   and `pane read` before any input; a timeout does not prove the prompt was not delivered.
 - **Before prompting an agent, read its pane.** If Hooman has typed something there that is not
   sent, do not prompt: your text would be appended to theirs.
-- Wait on agent status or on a file or SHA appearing. Do not match pane text that your own
-  prompt contains. Do not poll in a loop.
+- Wait on agent status, then look for the agent's last line (below). Do not match pane text that
+  your own prompt contains. Do not poll in a loop.
 - Close only tabs you created, and only when their agent is finished.
+
+### Last lines
+
+Every agent ends its work by printing exactly one of these lines, alone on the line, and stops.
+This table is the one definition; the other skills link here.
+
+```
+PLAN READY <ticket>                  Pointer: plan posted on the ticket, waiting for approval
+COMPARISON READY <ticket>            Pointer, compare mode: comparison posted, waiting for a pick
+READY FOR REVIEW <ticket> <pr-url>   Digger: build pushed on a draft PR
+FIXES PUSHED <ticket> <sha>          Digger: fix round pushed, every thread replied to
+MERGED MAIN <ticket> <sha>           Digger: main merged into the branch and pushed
+VERDICT <ticket> <mergeable|not> open=<n> findings=<n>
+                                     Bloodhound, review or re-review: open = unresolved threads
+                                     after this round, findings = new findings this round
+VERDICT <ticket> <approved|not> open=<n> findings=<n>
+                                     Bloodhound, plan review
+PRESENTED <ticket> <comment-url>     Retriever: presentation posted on the PR
+REFLECTED <ticket> <owner> <disposition>
+                                     Clown: conversation closed (kept, changed or check named)
+NEEDS CONTEXT <ticket>: <question>   any agent: missing context, stopped
+BLOCKED <ticket>: <reason>           any agent: cannot go on, stopped
+```
+
+`<ticket>` is the tracker's id (section 8). No decoration and no variants: not
+`DIGGER DONE PR 30 HEAD`, not `**PLAN READY**`, not a suffix such as `: waiting for approval`.
+A line that is not in this table is not a finished signal; read the pane and ask the agent.
+
+Find it in the pane by the ticket id, so the table in a brief or skill never matches:
+
+```
+herdr pane read <pane> --source recent-unwrapped --lines 60 \
+  | grep -E '^[^A-Za-z]*(PLAN READY|COMPARISON READY|READY FOR REVIEW|FIXES PUSHED|MERGED MAIN|VERDICT|PRESENTED|REFLECTED|NEEDS CONTEXT|BLOCKED) <ticket>( |:|$)'
+```
 
 ## 8. Tracking: which tracker, where plans live
 
@@ -187,7 +234,7 @@ ticket or the PR, never in a file.
   gist. Never approve on Hooman's behalf.
 - **If you disagree with an agent's recommendation, say so in that agent's tab before sending
   Hooman there.** "Go with your reco" must have one meaning.
-- Ask Hooman only for decisions that are Hooman's: behaviour changes, clinical content, live
+- Ask Hooman only for decisions that are Hooman's: behaviour changes, reviewed content, live
   model runs (with an estimate, capped at estimate plus 20%), merges, anything outward-facing
   that was not already asked for. Give your recommendation with the question.
 - When Hooman corrects how you work, write the rule down where it lasts (the repo's `AGENTS.md`
@@ -219,6 +266,13 @@ Close your Clown tab after its completion signal and settled status.
 - Learnings go into the repo's agent instructions or the relevant skill, never into auto-memory.
 
 ## 11. Reporting to Hooman
+
+- **Track every piece of work against the repo's goal, before and after.** Where the repo states
+  a measurable goal (for example, the share of items a reviewer has to open, with a target for
+  correctness), keep one scorecard on the goal's ticket. Update it before a piece of work starts (its current numbers
+  and what the plan expects to move) and after it lands (the measured numbers on `main`). Every
+  Pointer brief asks for the expected effect on each scorecard row; every Retriever brief asks
+  for the measured after. A number that was not measured says so. (Hooman, 2026-12-05.)
 
 - Lead with what Hooman most needs: the result, or the decision you need.
 - Plain words, short, no internal labels Hooman was not shown. Numbers with what they count.

@@ -210,3 +210,7 @@ If a larger recent read still does not reveal the completed response, ask the ag
 - Never run `herdr server stop` from an active session unless the user explicitly intends to stop the server and its pane processes.
 - Never kill the main Herdr process. Use named test sessions for experiments that need an isolated server.
 - CLI server errors are JSON on stderr with exit status 1. CLI syntax errors exit with status 2.
+
+## Reading a claude pane
+
+In a claude pane, the line after `❯` between the two rules shows the last prompt it was sent, after it was sent, not only unsent input. Do not report it to Hooman as unsent: check `agent get` (a sent prompt makes the agent `working`, then `done`) and the transcript above it. (2026-12-07)
