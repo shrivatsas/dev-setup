@@ -186,10 +186,40 @@ herdr pane read <pane> --source recent-unwrapped --lines 60
   - On a timeout: one `agent get` and one `pane read`. Still `working`: wait again. Escalate to
     Hooman only when it is `blocked`, `unknown`, or shows the same point twice in a row.
 - **Before prompting an agent, read its pane.** If Hooman has typed something there that is not
-  sent, do not prompt: your text would be appended to theirs.
+  sent, do not prompt: your text would be appended to theirs. A claude pane shows its own
+  suggested next prompt after `❯` when idle (for example "commit it"); that is not Hooman's
+  text, and a prompt replaces it. (Hooman, 2026-12-15.)
 - Wait on agent status, then look for the agent's last line (below). Do not match pane text that
   your own prompt contains. Do not poll in a loop.
 - Close only tabs you created, and only when their agent is finished.
+
+### Bloodhounds run headless
+
+A Bloodhound never needs Hooman mid-run, so it runs as one non-interactive command, not in a
+herdr tab. The command's exit is the end signal: no status read off the screen, no early
+"done", no prompt typed on top of Hooman's text. Its findings land on the PR as always.
+(Hooman, 2026-12-15.)
+
+```
+CODEX_HOME=~/.codex-accounts/<account> codex exec -C <review worktree> \
+  -m <model> -c model_reasoning_effort=high \
+  -c sandbox_workspace_write.network_access=true --approve-for-me \
+  -o <review worktree>/.tmp/logs/bloodhound-<ticket>-r<N>.last \
+  "Read .tmp/handoffs/bloodhound-<ticket>-r<N>.md in full and do exactly what it says." \
+  > <review worktree>/.tmp/logs/bloodhound-<ticket>-r<N>.log 2>&1 < /dev/null
+```
+
+- Run it as one background shell command; the harness wakes you when it exits. Then read the
+  `VERDICT` line from the `.last` file (the agent's final message), not from the log.
+- `--approve-for-me` sets the workspace-write sandbox and routes approvals to automatic review;
+  it cannot be combined with `-s`. Network access is needed to post on the PR.
+- Every run is a new session, so "fresh session per round" holds. Never resume one.
+- A non-zero exit or a `.last` without a `VERDICT` line counts as `NEEDS CONTEXT`: read the
+  log's tail, fix the cause, run again with the same brief.
+- Hooman follows a review on the PR, or in the log if asked.
+- Builders and anyone who may need Hooman (Digger, Pointer, Retriever, Clown) stay in herdr tabs.
+- Other harnesses: use their non-interactive mode in the same shape, and add the tested line here
+  before relying on it.
 
 ### Last lines
 
@@ -301,6 +331,12 @@ Close your Clown tab after its completion signal and settled status.
 - [ ] Every finding has a reply on the PR with a fix SHA or a reasoned pushback.
 - [ ] The full gate passed in one run on the pushed head; the log path is noted.
 - [ ] The PR merges cleanly with main, or main has been merged in and that merge was reviewed.
+- [ ] A stacked PR updated after its base was squash-merged: never resolve with `-s ours` (or
+      "take ours") unless `git merge-base --is-ancestor <base branch's final head> HEAD` printed an
+      explicit yes (`&& echo yes || echo NO`). A check that prints nothing is a no. Otherwise a
+      Digger merges main for real. After the merge, `git diff <base's final head> HEAD` must show
+      only this PR's own changes. (2026-12-15: an `-s ours` merge on a branch that held an older
+      copy of its base reverted the base's last two commits on main.)
 - [ ] The PR description states what it does, what the user sees, counts that are current, and
       what is not verified.
 - [ ] Medium or large work, once verified: the Retriever's presentation is posted on the PR for the pushed head,
