@@ -279,6 +279,10 @@ ticket or the PR, never in a file.
 - Ask Hooman only for decisions that are Hooman's: behaviour changes, reviewed content, live
   model runs (with an estimate, capped at estimate plus 20%), merges, anything outward-facing
   that was not already asked for. Give your recommendation with the question.
+- Before asking for a re-run that costs money, check whether existing records already hold what
+  the re-run would produce (a value recorded once for a batch that ran under one setting is true
+  of every item in it). An agent saying "must re-run" is a claim to check, not a fact. Never start
+  a run on an option Hooman has not answered.
 - When Hooman corrects how you work, write the rule down where it lasts (the repo's `AGENTS.md`
   through a PR, or the relevant skill) and apply it to the work in flight in the same turn.
 
