@@ -33,8 +33,8 @@ again before you write code.
 - Push your branch and open a **draft PR** as soon as you have a first commit. All later work
   lands on that PR. Nothing is reviewed on a local branch.
 - Write the test first where the plan says so, and show it failing before it passes.
-- Live model calls: every call, retry or measurement needs Hooman's explicit approval for that
-  run, with an estimate. Stop and ask.
+- A build assignment authorizes no live product model calls. Each call, retry or measurement
+  needs Hooman's explicit approval for that run. Follow `shepherd/SKILL.md` section 9.
 - Reviewed content: stop for Hooman's explicit approval before every such commit.
   Never fabricate approvals or reviewer decisions.
 - No translators or compatibility paths for an old shape unless Hooman explicitly asks. Rewrite

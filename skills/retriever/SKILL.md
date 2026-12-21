@@ -39,8 +39,9 @@ verified work only.
 5. **Write how to try it yourself:** the exact command or URL, with the setup it needs.
 6. **Say what was not exercised and why.** A done-when item you could not run is listed as not
    run; never implied to work.
-7. **Live model calls and reviewed content** need Hooman's explicit approval first,
-   with an estimate, exactly as for a Digger. Stop and ask.
+7. **Live product calls and reviewed content** need separate approval. A presentation
+   assignment authorizes neither. Follow `shepherd/SKILL.md` section 9 for every live
+   model call, retry or measurement and ask Hooman before each reviewed-content commit.
 
 If a run fails or shows something other than what was asked, present that as it is. Do not fix it
 and do not soften it.

@@ -1,8 +1,7 @@
 # Models
 
-Handpicked. Nothing derives these: no catalog lookup, no availability probe, no script that
-falls back for you. If an id stops working, the harness refuses to start and says so: that is
-the check. Where this file lists a second choice, it is for the Shepherd to take by hand.
+The Shepherd selects a listed model by hand. If it is unavailable, check the authorized
+alternatives. Never fall back automatically to an older model.
 
 The roles are in `skills/shepherd/SKILL.md`. Each role is a tier and an effort, never a model;
 this file says what the tiers mean.
@@ -18,23 +17,22 @@ this file says what the tiers mean.
 | Clown (reflective questions) | mid | `medium` |
 | Retriever (presents for validation) | mid | `medium` |
 
-Effort is the same ladder on every harness: `low`, `medium`, `high`, `xhigh`, `max`.
+Use the role's effort unless a model default below or an explicit assignment overrides it.
 
 ## Tiers to models, per harness
 
 | harness | top tier | mid tier | effort flag |
 | --- | --- | --- | --- |
 | claude | `claude-fable-5-2`; `claude-opus-5-5` as the second choice | `claude-sonnet-5-5` | `--effort <level>` |
-| codex | `gpt-6.2-astra` | `gpt-6.2-sol` | `-c model_reasoning_effort=<level>` |
+| codex | `gpt-6.3-astra` | `gpt-6.3-astra` | `-c model_reasoning_effort=medium` by default, including for planning. Use a different effort only when explicitly assigned. |
 | pi | none | `deepseek/deepseek-v4.1-flash`, `meta/muse-spark-1.3` | `--thinking <level>` |
-| agy | `gemini-4-neon` | `gemini-4-neon` | `--model gemini-4-neon-<level>` (`low`, `medium`, `high`, `xhigh`); `--effort <level>` also exists |
+| agy | `gemini-4-neon-high` | `gemini-helium-medium` | The model ID includes the effort. |
 
-- **pi:** use the `commandcode` provider first; use `openrouter` when commandcode is out of
-  capacity. Both list both ids. `meta/muse-spark-1.3-contributor` also exists on commandcode.
-- **agy:** `gemini-4-neon` is used for both top and mid tiers (pick effort via `-low`, `-medium`, `-high`, `-xhigh`), so a Digger and a Bloodhound cannot both run on agy.
-- **Digger and Bloodhound on one PR run different models**, and never in the pane that wrote the
-  change. Pairings that satisfy this: a claude Digger with a pi or codex Bloodhound; a codex
-  Digger with a claude or pi Bloodhound.
+- Prefer agy for Pointer planning (Neon High) and Digger builds and fixes (Helium Medium).
+- Pi with Command Code (`--provider commandcode`) is available for mid-tier work. Use it
+  first on Pi. Use OpenRouter only when Command Code is out of capacity and the switch is authorized.
+- Choose a different model for the Bloodhound, for example Astra after Helium.
+  Changing only the account, provider or effort still uses the same model.
 
 ## Accounts
 
@@ -50,10 +48,11 @@ so pick the account as well as the model.
 
 - **Which account serves which org, and which accounts have an active subscription, are not
   written here.** This repo is public. The mapping lives in Hooman's personal agent instructions.
-- **Check capacity before you start an agent.** The Model Capacity pane (a herdr plugin; toggle
-  it with its `open-capacity` action) shows quota headroom per account and provider. It is the
-  source for which accounts are usable now. It reports capacity, not which models an account may
-  use.
+- **Check capacity before you start an agent.** Use the Model Capacity pane (herdr action
+  `open-capacity`). Missing entries mean unknown capacity. For agy, run `agy usage` directly
+  and check both the short and weekly limits for Gemini, even if the pane omits agy.
+  Keep agy eligible when it has room. Check Pi's selected provider separately. A catalog
+  entry alone establishes neither quota nor permission to run.
 - **Models can differ by account.** An account's own model list is the check, for example
   `~/.codex-accounts/<account>/models_cache.json` for codex.
 
@@ -61,11 +60,10 @@ Ids verified against the harnesses' own listings where that is possible:
 
 - **codex**: slug in `~/.codex-accounts/<account>/models_cache.json`. This is the account's
   model list, so a miss is meaningful.
-- **pi**: present in `~/.pi/agent/commandcode-models.json` or `models-store.json`. These are
-  provider catalogs, so a hit means listed, not entitled.
+- **pi**: check the provider and exact model ID together in `pi --list-models`.
 - **claude**: no local list exists. Aliases (`opus`, `sonnet`) or full names resolve at launch;
   a wrong id fails there.
-- **agy**: the id as it appears in `~/.gemini/antigravity-cli`; not checked against a listing.
+- **agy**: verify the full ID with `agy models`.
 
 ## Launching
 
@@ -74,10 +72,11 @@ A pane's model is fixed when the agent starts, so pick the model when you start 
 ```bash
 herdr agent start pointer --kind claude --pane wN:p4Y -- --model claude-fable-5-2 --effort high
 herdr agent start digger  --kind claude --pane wN:p4Y -- --model claude-sonnet-5-5 --effort medium
-herdr agent start digger  --kind codex  --pane wN:p4Y -- -m gpt-6.2-sol -c model_reasoning_effort=medium
-herdr agent start hound   --kind pi     --pane wN:p4Y -- --provider commandcode --model deepseek/deepseek-v4.1-flash --thinking high
-herdr agent start hound   --kind pi     --pane wN:p4Y -- --provider openrouter  --model meta/muse-spark-1.3 --thinking high
-herdr agent start hound   --kind agy    --pane wN:p4Y -- --model gemini-4-neon-high
+herdr agent start pointer --kind agy    --pane wN:p4Y -- --model gemini-4-neon-high
+herdr agent start digger  --kind agy    --pane wN:p4Y -- --model gemini-helium-medium
+herdr agent start digger  --kind codex  --pane wN:p4Y -- -m gpt-6.3-astra -c model_reasoning_effort=medium
+herdr agent start digger  --kind pi     --pane wN:p4Y -- --provider commandcode --model deepseek/deepseek-v4.1-flash --thinking medium
+herdr agent start digger  --kind pi     --pane wN:p4Y -- --provider openrouter  --model meta/muse-spark-1.3 --thinking medium
 ```
 
 The pane must be at a shell prompt. Accounts are environment variables, not flags. A pane has
@@ -96,15 +95,5 @@ codex cannot load skills by name: prompt it to read the role's `SKILL.md` by pat
 
 ## Running a review
 
-Review text lives in `prompts/`. A review runs on a different model than the one that wrote the
-change, usually on pi, and never in the pane that wrote it.
-
-```bash
-herdr agent prompt wN:p4Y "$(cat ~/Documents/dev-setup/prompts/review.md)" --wait --until idle
-herdr agent read wN:p4Y
-```
-
-`prompts/review.md` reviews an implementation; add the intent by hand when the subject is a
-plan or an architecture (the Bloodhound has a plan review mode), and use `prompts/rereview.md`
-for a round after new commits. Append "Report the findings in this pane. Do not post anything
-to the forge." when you do not want review comments written to GitHub.
+Follow [Shepherd §7](skills/shepherd/SKILL.md#7-running-agents-in-herdr) for a fresh
+headless session and [Bloodhound](skills/bloodhound/SKILL.md) for the review mode and destination.

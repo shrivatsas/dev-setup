@@ -32,7 +32,8 @@ Every actor has a name and a skill. Use these names in briefs, tab labels and re
 | **Clown** | opens a reflective conversation with one decision owner | mid, mid | `clown` |
 | **Retriever** | runs the verified change for real and brings back the outcome so Hooman can validate it: is it what was wanted | mid, mid | `retriever` |
 
-Effort is the same ladder on every harness: top = `max`, high = `high`, mid = `medium`.
+Role defaults are high = `high` and mid = `medium`. Apply the harness overrides in
+`models.md` and honor the effort Hooman explicitly assigned to a session.
 
 ## 2. Start
 
@@ -110,13 +111,15 @@ The Pointer and Retriever steps are skipped for small work (section 4).
   rounds, merges of main and rebases go to a Digger.
 - **Digger and Bloodhound on one PR run different models.** Reviews never run in the pane that
   wrote the change. `models.md` says which pairings it supports.
+- **Before every start**, including retries and handovers, check the scope in section 9.
 - **Fresh session per round.** Every plan, build, review round, fix round and merge-of-main
   runs in a new agent session started from a written brief. Never reuse a session across rounds.
 - **One Digger per piece of code.** Never two Diggers on the same files at once.
-- **Capacity.** Models available differ by account, and an account can be out of capacity. Before
-  starting an agent, open the Model Capacity pane (a herdr plugin,
-  action `open-capacity`) and pick the first account and model in `models.md` that has headroom.
-  Say which account you used.
+- **Capacity.** Count inherited workers, headless reviews and outstanding background work
+  against Hooman's limit. Before each launch check the Model Capacity pane (`open-capacity`)
+  and follow the role preferences and provider checks in `models.md`. Run `agy usage` even
+  when the pane omits agy. Include Pi with Command Code among the available choices.
+  Tell Hooman which account or provider you used.
 - **Memory.** Check `free -g` before starting an agent or a gate. A full gate needs the machine
   to itself and runs one at a time across the machine.
 - **A blocked Digger.** Read its question. In this order: give it the missing context and start
@@ -189,6 +192,8 @@ herdr pane read <pane> --source recent-unwrapped --lines 60
   sent, do not prompt: your text would be appended to theirs. A claude pane shows its own
   suggested next prompt after `❯` when idle (for example "commit it"); that is not Hooman's
   text, and a prompt replaces it. (Hooman, 2026-12-15.)
+- An agy pane can settle while its tools still run. Confirm the final signal, any background
+  results and the pushed head where applicable before freeing its slot or closing its tab.
 - Wait on agent status, then look for the agent's last line (below). Do not match pane text that
   your own prompt contains. Do not poll in a loop.
 - Close only tabs you created, and only when their agent is finished.
@@ -202,8 +207,7 @@ herdr tab. The command's exit is the end signal: no status read off the screen, 
 
 ```
 CODEX_HOME=~/.codex-accounts/<account> codex exec -C <review worktree> \
-  -m <model> -c model_reasoning_effort=high \
-  -c sandbox_workspace_write.network_access=true --approve-for-me \
+  -m <model> -c model_reasoning_effort=<effort> --sandbox read-only \
   -o <review worktree>/.tmp/logs/bloodhound-<ticket>-r<N>.last \
   "Read .tmp/handoffs/bloodhound-<ticket>-r<N>.md in full and do exactly what it says." \
   > <review worktree>/.tmp/logs/bloodhound-<ticket>-r<N>.log 2>&1 < /dev/null
@@ -211,11 +215,11 @@ CODEX_HOME=~/.codex-accounts/<account> codex exec -C <review worktree> \
 
 - Run it as one background shell command; the harness wakes you when it exits. Then read the
   `VERDICT` line from the `.last` file (the agent's final message), not from the log.
-- `--approve-for-me` sets the workspace-write sandbox and routes approvals to automatic review;
-  it cannot be combined with `-s`. Network access is needed to post on the PR.
+- Use the model and effort selected under section 5. Keep the checkout read-only.
+  Use the normal approval process for tracker access and posting the authorized review.
 - Every run is a new session, so "fresh session per round" holds. Never resume one.
 - A non-zero exit or a `.last` without a `VERDICT` line counts as `NEEDS CONTEXT`: read the
-  log's tail, fix the cause, run again with the same brief.
+  log's tail, fix the cause and check authorization under section 9 before any new session.
 - Hooman follows a review on the PR, or in the log if asked.
 - Builders and anyone who may need Hooman (Digger, Pointer, Retriever, Clown) stay in herdr tabs.
 - Other harnesses: use their non-interactive mode in the same shape, and add the tested line here
@@ -247,8 +251,8 @@ BLOCKED <ticket>: <reason>           any agent: cannot go on, stopped
 `<ticket>` is the tracker's id (section 8). No decoration and no variants: not
 `DIGGER DONE PR 30 HEAD`, not `**PLAN READY**`, not a suffix such as `: waiting for approval`.
 Briefs never state these lines; each role skill does. An agent that settles without one of its
-lines did not follow its skill: treat the round as `NEEDS CONTEXT`, close the tab, and start a
-fresh session with the same brief.
+lines needs a check for unfinished work. Once its tools finish, verify the result at the
+destination. Treat a missing result as `NEEDS CONTEXT` and follow section 5 before restarting.
 
 Find it in the pane by the ticket id, so the table in a brief or skill never matches:
 
@@ -276,9 +280,16 @@ ticket or the PR, never in a file.
   gist. Never approve on Hooman's behalf.
 - **If you disagree with an agent's recommendation, say so in that agent's tab before sending
   Hooman there.** "Go with your reco" must have one meaning.
-- Ask Hooman only for decisions that are Hooman's: behaviour changes, reviewed content, live
-  model runs (with an estimate, capped at estimate plus 20%), merges, anything outward-facing
-  that was not already asked for. Give your recommendation with the question.
+- **Delegated sessions.** Check Hooman's delegation scope, the repo rules and the harness
+  permissions before launching a worker, review or successor. Reuse explicit authorization
+  only within its stated scope. If approval is missing or automatic review rejects a launch,
+  explain the role, task, account, model, effort and intended external writes. Get the
+  required approval before proceeding. Never switch harnesses to bypass a refusal.
+- **Live product runs.** Permission to delegate work grants no permission to run a clinical
+  or other product model. Obtain explicit approval for each call, retry and measurement
+  with an estimate and a cap of estimate plus 20%. Follow the repo's audit requirements.
+- Leave behaviour decisions, reviewed content, merges and unrequested external actions to
+  Hooman. Give your recommendation with the question.
 - Before asking for a re-run that costs money, check whether existing records already hold what
   the re-run would produce (a value recorded once for a batch that ran under one setting is true
   of every item in it). An agent saying "must re-run" is a claim to check, not a fact. Never start
