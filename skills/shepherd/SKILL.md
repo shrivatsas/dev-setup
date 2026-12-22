@@ -360,7 +360,12 @@ Close your Clown tab after its completion signal and settled status.
 
 ## 13. Handing over
 
-When the session is long or the work package changes, write a handoff for the next Shepherd:
-goal, Hooman's decisions with dates, state of each PR against the checklist above, tabs still
-alive, what is waiting on Hooman, and what was dropped and why. Post it on the ticket; a file in
-`/tmp` alone does not last.
+Keep the same Shepherd until the active account approaches **5% remaining capacity**.
+Check the account's usage and tell Hooman the remaining percentage before transferring.
+Session length, a change of work package, turn counts and advisory context budgets do
+not trigger proactive compaction, a handoff or a new Shepherd. Transfer earlier only
+if Hooman asks or a hard limit prevents continuation. Name the limit if that happens.
+
+When transferring, record the goal, Hooman's decisions with dates, each PR's status
+against the checklist above, live tabs, pending decisions and what was dropped and why.
+Post the handoff on the ticket so the next Shepherd can find it.
