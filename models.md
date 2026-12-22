@@ -24,7 +24,7 @@ Use the role's effort unless a model default below or an explicit assignment ove
 | harness | top tier | mid tier | effort flag |
 | --- | --- | --- | --- |
 | claude | `claude-fable-5-2`; `claude-opus-5-6` as the second choice | `claude-sonnet-5-6` | `--effort <level>` |
-| codex | `gpt-6.3-astra` | `gpt-6.3-astra` | `-c model_reasoning_effort=medium` by default, including for planning. Use a different effort only when explicitly assigned. |
+| codex | `gpt-6.3-astra` | `gpt-6.2-sol` | `-c model_reasoning_effort=medium` by default, including for planning. Use a different effort only when explicitly assigned. |
 | pi | none | `deepseek/deepseek-v4.1-flash`, `meta/muse-spark-1.3` | `--thinking <level>` |
 | agy | `gemini-4-neon-high` | `gemini-helium-medium` | The model ID includes the effort. |
 
@@ -74,8 +74,8 @@ herdr agent start pointer --kind claude --pane wN:p4Y -- --model claude-fable-5-
 herdr agent start digger  --kind claude --pane wN:p4Y -- --model claude-sonnet-5-6 --effort medium
 herdr agent start pointer --kind agy    --pane wN:p4Y -- --model gemini-4-neon-high
 herdr agent start digger  --kind agy    --pane wN:p4Y -- --model gemini-helium-medium
-herdr agent start shepherd --kind codex --pane wN:p4Y -- -m gpt-6.3-astra -c model_reasoning_effort=medium
-herdr agent start digger  --kind codex  --pane wN:p4Y -- -m gpt-6.3-astra -c model_reasoning_effort=medium
+herdr agent start shepherd --kind codex --pane wN:p4Y -- -m gpt-6.2-sol -c model_reasoning_effort=medium
+herdr agent start digger  --kind codex  --pane wN:p4Y -- -m gpt-6.2-sol -c model_reasoning_effort=medium
 herdr agent start digger  --kind pi     --pane wN:p4Y -- --provider commandcode --model deepseek/deepseek-v4.1-flash --thinking medium
 herdr agent start digger  --kind pi     --pane wN:p4Y -- --provider openrouter  --model meta/muse-spark-1.3 --thinking medium
 ```
