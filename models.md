@@ -28,7 +28,6 @@ Use the role's effort unless Hooman explicitly assigns a different effort for th
 | pi | none | `deepseek/deepseek-v4.1-flash`, `meta/muse-spark-1.3` |
 | agy | Gemini 4 Neon | Gemini Helium |
 
-- Prefer agy for Pointer planning (Neon) and Digger builds and fixes (Helium).
 - Pi with Command Code (`--provider commandcode`) is available for mid-tier work. Use it
   first on Pi. Use OpenRouter only when Command Code is out of capacity and the switch is authorized.
 - Choose a different model for the Bloodhound, for example Sol after Helium.
