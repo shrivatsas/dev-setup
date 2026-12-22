@@ -26,7 +26,7 @@ Every actor has a name and a skill. Use these names in briefs, tab labels and re
 | --- | --- | --- | --- |
 | **Hooman** | the human on the loop: decides, approves, merges | | none |
 | **Pointer** | plans medium and large work; may use subagents for research, debugging, triage; several can plan in parallel on high-impact initiatives | top, high | `pointer` |
-| **Shepherd** | runs plan, build, review, merge; this skill | mid, high | `shepherd` |
+| **Shepherd** | runs plan, build, review, merge; this skill | mid, medium | `shepherd` |
 | **Digger** | follows instructions; writes code and tests | mid, mid | `digger` |
 | **Bloodhound** | verifies changes on the PR: is it built right | mid, high | `bloodhound` |
 | **Clown** | opens a reflective conversation with one decision owner | mid, mid | `clown` |
@@ -275,6 +275,10 @@ Linear, `#42` on GitHub issues. Plans, handoffs and anything a later session nee
 ticket or the PR, never in a file.
 
 ## 9. Questions and decisions
+
+When approval is pending, pause only the work that depends on it. Continue authorized
+work on other tickets and independent steps on the same ticket. Before stopping, check
+each active assignment for a next step you can take without that approval.
 
 - **Questions requiring human judgment go to Hooman in the agent's tab.** Tell Hooman the tab name and a one-line
   gist. Never approve on Hooman's behalf.
