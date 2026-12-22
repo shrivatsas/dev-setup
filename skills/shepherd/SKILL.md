@@ -32,8 +32,8 @@ Every actor has a name and a skill. Use these names in briefs, tab labels and re
 | **Clown** | opens a reflective conversation with one decision owner | mid, mid | `clown` |
 | **Retriever** | runs the verified change for real and brings back the outcome so Hooman can validate it: is it what was wanted | mid, mid | `retriever` |
 
-Role defaults are high = `high` and mid = `medium`. Apply the harness overrides in
-`models.md` and honor the effort Hooman explicitly assigned to a session.
+Select the model by tier in `models.md`. Use the effort assigned to the role above
+unless Hooman explicitly assigns a different effort for the session.
 
 ## 2. Start
 

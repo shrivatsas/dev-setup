@@ -17,21 +17,21 @@ this file says what the tiers mean.
 | Clown (reflective questions) | mid | `medium` |
 | Retriever (presents for validation) | mid | `medium` |
 
-Use the role's effort unless a model default below or an explicit assignment overrides it.
+Use the role's effort unless Hooman explicitly assigns a different effort for the session.
 
 ## Tiers to models, per harness
 
-| harness | top tier | mid tier | effort flag |
-| --- | --- | --- | --- |
-| claude | `claude-fable-5-2`; `claude-opus-5-6` as the second choice | `claude-sonnet-5-6` | `--effort <level>` |
-| codex | `gpt-6.3-astra` | `gpt-6.2-sol` | `-c model_reasoning_effort=medium` by default, including for planning. Use a different effort only when explicitly assigned. |
-| pi | none | `deepseek/deepseek-v4.1-flash`, `meta/muse-spark-1.3` | `--thinking <level>` |
-| agy | `gemini-4-neon-high` | `gemini-helium-medium` | The model ID includes the effort. |
+| harness | top tier | mid tier |
+| --- | --- | --- |
+| claude | `claude-fable-5-2`, then `claude-opus-5-6` | `claude-sonnet-5-6` |
+| codex | `gpt-6.3-astra` | `gpt-6.2-sol` |
+| pi | none | `deepseek/deepseek-v4.1-flash`, `meta/muse-spark-1.3` |
+| agy | Gemini 4 Neon | Gemini Helium |
 
-- Prefer agy for Pointer planning (Neon High) and Digger builds and fixes (Helium Medium).
+- Prefer agy for Pointer planning (Neon) and Digger builds and fixes (Helium).
 - Pi with Command Code (`--provider commandcode`) is available for mid-tier work. Use it
   first on Pi. Use OpenRouter only when Command Code is out of capacity and the switch is authorized.
-- Choose a different model for the Bloodhound, for example Astra after Helium.
+- Choose a different model for the Bloodhound, for example Sol after Helium.
   Changing only the account, provider or effort still uses the same model.
 
 ## Accounts
@@ -67,7 +67,8 @@ Ids verified against the harnesses' own listings where that is possible:
 
 ## Launching
 
-A pane's model is fixed when the agent starts, so pick the model when you start it:
+Pick the model by tier and apply the role's effort at launch. For agy, the launch ID
+includes the effort. Choose an available variant that matches the assignment.
 
 ```bash
 herdr agent start pointer --kind claude --pane wN:p4Y -- --model claude-fable-5-2 --effort high
