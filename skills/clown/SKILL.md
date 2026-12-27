@@ -9,9 +9,9 @@ Read the goal, example and decision artifact in Shepherd’s brief. Restate the 
 user’s words. If you inferred it, invite correction. Ask one open question about a concrete
 choice: “You wanted one ping when action is needed. Why did we choose a daily digest?”
 
-Use the named agents in the brief and the Herdr instructions in ../shepherd/herdr.md.
-Before sending, check that the target is ready and its pane has no unsent human input.
-Use `herdr agent prompt` with your return address. Yield after sending so the owner can
+Use the named agents in the brief and the Paseo instructions in ../shepherd/SKILL.md, section 7.
+Before sending, check that the target is idle and Hooman is not talking to it.
+Use `paseo send <id>` with your own agent id as the return address. Yield after sending so the owner can
 answer directly. If the owner is unavailable, tell Shepherd and let it coordinate delivery.
 
 One turn is one question and its reply. Aim for two; stop by three. Let each answer shape

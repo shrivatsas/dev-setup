@@ -69,24 +69,18 @@ Ids verified against the harnesses' own listings where that is possible:
 Pick the model by tier and apply the role's effort at launch. For agy, the launch ID
 includes the effort. Choose an available variant that matches the assignment.
 
-```bash
-herdr agent start pointer --kind claude --pane wN:p4Y -- --model claude-fable-5-2 --effort high
-herdr agent start digger  --kind claude --pane wN:p4Y -- --model claude-sonnet-5-6 --effort medium
-herdr agent start pointer --kind agy    --pane wN:p4Y -- --model gemini-4-neon-high
-herdr agent start digger  --kind agy    --pane wN:p4Y -- --model gemini-helium-medium
-herdr agent start shepherd --kind codex --pane wN:p4Y -- -m gpt-6.2-sol -c model_reasoning_effort=medium
-herdr agent start digger  --kind codex  --pane wN:p4Y -- -m gpt-6.2-sol -c model_reasoning_effort=medium
-herdr agent start digger  --kind pi     --pane wN:p4Y -- --provider commandcode --model deepseek/deepseek-v4.1-flash --thinking medium
-herdr agent start digger  --kind pi     --pane wN:p4Y -- --provider openrouter  --model meta/muse-spark-1.3 --thinking medium
-```
-
-The pane must be at a shell prompt. Accounts are environment variables, not flags. A pane has
-to be launched with its own config dir:
+The full start command is in the Shepherd skill, section 7. Per harness:
 
 ```bash
-set -gx CLAUDE_CONFIG_DIR ~/.claude-accounts/<account>   # before starting claude
-set -gx CODEX_HOME ~/.codex-accounts/<account>           # before starting codex
+paseo run ... --provider claude/claude-fable-5-2 --thinking high                  # Pointer
+paseo run ... --provider claude/claude-sonnet-5-6 --thinking medium --mode auto   # Digger
+paseo run ... --provider codex/gpt-6.3-astra --thinking high                      # Pointer
+paseo run ... --provider codex/gpt-6.2-sol --thinking high                        # Bloodhound
+paseo run ... --provider antigravity/gemini-4-neon --thinking high --mode accept-edits
 ```
+
+`paseo provider ls` lists the providers. A Paseo plugin may choose the account and ignore `--env`;
+check which one was used after every start.
 
 claude reads its skills from inside that config dir, so `link.sh` links each account's
 `skills/` too. The default `~/.claude` profile has an expired OAuth session: run claude with
@@ -96,5 +90,5 @@ codex cannot load skills by name: prompt it to read the role's `SKILL.md` by pat
 
 ## Running a review
 
-Follow [Shepherd §7](skills/shepherd/SKILL.md#7-running-agents-in-herdr) for a fresh
+Follow [Shepherd §7](skills/shepherd/SKILL.md#7-running-agents-in-paseo) for a fresh
 headless session and [Bloodhound](skills/bloodhound/SKILL.md) for the review mode and destination.
