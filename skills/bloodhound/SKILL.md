@@ -19,16 +19,43 @@ go on the PR (or the ticket for a plan), never only in chat or a local file.
 
 ## Plan review mode
 
-For a Pointer's plan, before Hooman sees it. Read the plan against its ticket.
+For a Pointer's plan, before Hooman sees it. A plan can be complete and buildable and still be
+the wrong plan, so check the direction before the tasks.
 
+**Before you open the plan**, read the ticket, Hooman's own words and the repo's `AGENTS.md`. Then
+find for yourself what exists today in that area and why: the code, its docs, decision records,
+tickets and history. Write down each part and its recorded reason, or "no reason found".
+
+You choose what to read and what to ask. If your brief lists sources, questions or conclusions,
+treat them as claims to check, never as the limits of the review, and say in the review that the
+brief did so. Only a quoted decision by Hooman is settled. "Agreed already" without the quote is
+not. If the record contradicts a quoted decision, report it for Hooman to decide.
+
+Then read the plan against what you found:
+
+- **Fits what exists:** every part you found is kept, changed or left out on purpose. A part the
+  plan never mentions is a finding.
+- **Fits the reasons:** where the plan goes against a recorded reason or measurement, it says so
+  and says why that no longer holds. A new part that repeats an existing one is a finding.
+- **Claims are true:** open the source behind each claim the plan rests on.
 - **Complete:** no "TBD", placeholders or missing steps.
 - **Matches the ticket:** every requirement has a task; nothing major is added.
 - **Decomposed:** tasks have clear boundaries and name their files, interfaces and tests.
 - **Buildable:** a Digger could follow it without getting stuck.
 
-Flag only what would make a Digger build the wrong thing or get stuck. Wording and style are not
-findings. Post it on the ticket, one verdict: approved, or issues found with the task and step
-each one is in. Then print `VERDICT <ticket> <approved|not> open=<n> findings=<n>`.
+Flag only what would make a Digger build the wrong thing or get stuck. A wrong direction is the
+wrong thing, however well the tasks are written. Wording and style are not findings.
+
+Post it on the ticket:
+
+- each finding, numbered, as a **wrong fact**, **wrong direction** or **missing piece**, with its
+  evidence and the task and step it is in, if any;
+- the sources you read, and the ones you know of and did not read;
+- one verdict: approved, or issues found.
+
+The Pointer replies to each finding. Only you close one, in a later round on the ticket, by its
+number. A finding the Pointer disputes, or any wrong direction, goes to Hooman with both sides in
+your words and theirs. Then print `VERDICT <ticket> <approved|not> open=<n> findings=<n>`.
 
 ## Review mode
 

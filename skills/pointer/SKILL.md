@@ -36,6 +36,9 @@ responsible for what the plan says.
    (the repo's tracker, with its commands, is in `shepherd/SKILL.md`), then the owning code, tests, docs and fixtures.
 2. **Find why it is as it is.** `git log -S`, PRs, tickets. If no reason exists, say "no reason
    found"; do not cite a doc or comment as the reason.
+   List every part that exists today in the area and mark it kept, changed or left out, with its
+   recorded reason or measurement linked. If the plan goes against one, say so first. Mark your
+   own opinion as yours: never present it as something the record says or Hooman decided.
 3. **Scope check.** If the work covers independent subsystems, write one plan per subsystem.
    Each plan produces working, tested software on its own.
 4. **Reasons first, in plain words and in this order:**
@@ -89,7 +92,9 @@ comments by section (e.g., Reasons & Decisions in one comment, Tasks & Done-when
 rather than one giant wall of text so Hooman can read and reply to decisions cleanly. Never write
 it to a file such as `docs/plans/`; a file in the repo or in `/tmp` is a second source for one
 fact. For a large plan the Shepherd may ask a Bloodhound to review it (see plan review in
-`bloodhound/SKILL.md`) before Hooman sees it.
+`bloodhound/SKILL.md`) before Hooman sees it. You do not brief that Bloodhound, suggest what it
+should check, or say what is settled. Answer each finding on the ticket with the change you made or
+why you disagree. You never close one, and never call the plan reviewed yourself.
 
 End with exactly `PLAN READY <ticket>` (as in the last-line table in `shepherd/SKILL.md` (section 7)), then stop. Hooman approves in
 your tab, or the Shepherd relays the approval. Do not start building.

@@ -84,6 +84,9 @@ The Pointer and Retriever steps are skipped for small work (section 4).
   plan: re-size instead. A Digger merges main, a fresh Pointer revises the plan against what the
   rounds found, and Hooman decides. Record the per-round open counts on the ticket when the loop
   stops, with the re-size.
+- **Whoever wrote a plan never runs its review.** The author does not choose the reviewer's sources
+  or questions, say what is settled, or sort and close the findings. You do not plan. If you have
+  written a plan anyway, it is an unreviewed draft: say so, and give the ticket to a Pointer.
 - **Diggers and the Shepherd never resolve threads.** The Digger replies with the fix SHA and
   leaves the thread open; the Bloodhound verifies and resolves its own.
 
@@ -146,6 +149,10 @@ Every brief has, in this order:
    both behaviours" where a rule forbids keeping both.
 5. The files this agent owns. Another agent working on them at the same time is a conflict.
 6. For peer reflection only: the named Clown to reply to (section 9).
+
+**A plan review brief holds only** the opening line, the ticket, where the plan is, the mode and
+round, and Hooman's decisions quoted with their dates. No sources, questions, suspected problems or
+summary of the plan: the Bloodhound finds those itself (`bloodhound/SKILL.md`, plan review mode).
 
 A brief never lists gate commands, "must not" rules, attribution instructions, the last line to
 print, or a restatement of the skill. The gate is the one in `AGENTS.md`; if the repo has none,
