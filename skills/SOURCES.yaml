@@ -172,8 +172,8 @@ skills:
   - name: bloodhound
     path: "bloodhound"
     collection: "local"
-    version: 3
-    sha256: "bdd3ccecda05512a43fffd8f9e8204187a2f923e41bd14ca0e47365264b27cdd"
+    version: 4
+    sha256: "7d2f9ffebe0bc6bc891d8461a10e9600e68bedc7d1949f196ed011f912b96c9b"
     file_count: 1
   - name: brainstorming
     path: "brainstorming"
@@ -358,8 +358,8 @@ skills:
   - name: pointer
     path: "pointer"
     collection: "local"
-    version: 7
-    sha256: "a07aa587f8f4f8d0f7bf262c3b2c3df90322eba0aa343fa919f1b3a8ab7b5033"
+    version: 8
+    sha256: "810025cac7f45996d8e901478cb62b9580b12648e41b504f1fb15834f69a1b9b"
     file_count: 1
   - name: pre-mortem
     path: "pre-mortem"
@@ -481,8 +481,8 @@ skills:
   - name: shepherd
     path: "shepherd"
     collection: "local"
-    version: 9
-    sha256: "a5362c2d49117a794b9ea3d90eefab5f7f5e46b6b630f1e240686a80ccdf8116"
+    version: 10
+    sha256: "38bac097638c1acf6317d4694fcdf864b5265f4ea88d474eef7919e8be67d2f6"
     file_count: 2
   - name: ship-learn-next
     path: "ship-learn-next"

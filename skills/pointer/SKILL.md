@@ -37,12 +37,14 @@ responsible for what the plan says.
 2. **Find why it is as it is.** `git log -S`, PRs, tickets. If no reason exists, say "no reason
    found"; do not cite a doc or comment as the reason.
    List every part that exists today in the area and mark it kept, changed or left out, with its
-   recorded reason or measurement linked. If the plan goes against one, say so first. Mark your
+   recorded reason or measurement linked. If the plan goes against one, say so and say why that
+   reason no longer holds. Mark your
    own opinion as yours: never present it as something the record says or Hooman decided.
 3. **Scope check.** If the work covers independent subsystems, write one plan per subsystem.
    Each plan produces working, tested software on its own.
 4. **Reasons first, in plain words and in this order:**
    - what the thing is today, with one real example;
+   - the list from step 2, with anything that goes against a recorded reason at the top;
    - why the current state exists, or "no reason found";
    - what changes for the people who use the product;
    - a tiny ASCII before/after sketch;
@@ -63,6 +65,8 @@ responsible for what the plan says.
    finished, so the review can check the change against it.
 9. **Self-review before posting.** Run these yourself:
    - *Coverage:* point to a task for every requirement; list any gap.
+   - *What exists:* the list from step 2 is in the plan, every part is marked, and each departure
+     from a recorded reason says why.
    - *No placeholders:* none of "TBD", "TODO", "handle edge cases", "add validation", "similar to
      task N", a step that says what to do without saying how, or a name no task defines.
    - *Consistency:* a name, type or signature used in a later task matches the task that
@@ -93,8 +97,10 @@ rather than one giant wall of text so Hooman can read and reply to decisions cle
 it to a file such as `docs/plans/`; a file in the repo or in `/tmp` is a second source for one
 fact. For a large plan the Shepherd may ask a Bloodhound to review it (see plan review in
 `bloodhound/SKILL.md`) before Hooman sees it. You do not brief that Bloodhound, suggest what it
-should check, or say what is settled. Answer each finding on the ticket with the change you made or
-why you disagree. You never close one, and never call the plan reviewed yourself.
+should check, or say what is settled. When the Shepherd starts you to answer a review, reply on the
+ticket to each finding by its number, with the change you made or why you disagree, and post the
+revised plan in full. You never close a finding, and never call the plan reviewed yourself. End with
+`PLAN READY <ticket>` again.
 
 End with exactly `PLAN READY <ticket>` (as in the last-line table in `shepherd/SKILL.md` (section 7)), then stop. Hooman approves in
 your tab, or the Shepherd relays the approval. Do not start building.

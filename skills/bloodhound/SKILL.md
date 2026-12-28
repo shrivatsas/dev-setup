@@ -22,9 +22,20 @@ go on the PR (or the ticket for a plan), never only in chat or a local file.
 For a Pointer's plan, before Hooman sees it. A plan can be complete and buildable and still be
 the wrong plan, so check the direction before the tasks.
 
-**Before you open the plan**, read the ticket, Hooman's own words and the repo's `AGENTS.md`. Then
-find for yourself what exists today in that area and why: the code, its docs, decision records,
-tickets and history. Write down each part and its recorded reason, or "no reason found".
+**Before you open the plan**, read the ticket, Hooman's own words and the repo's `AGENTS.md`. The
+plan is on the same ticket, so do not print all the comments. Read the ticket's body, then list the
+comments by id, author and first line only, and open the ones that are not the plan, a reply to a
+review or an earlier review. Your brief gives the plan's comment ids. On GitHub:
+
+```
+gh issue view <N> --json title,body
+gh issue view <N> --json comments --jq '.comments[] | [.url, .author.login, (.body | split("\n")[0])] | @tsv'
+```
+
+Then find for yourself what exists today in that area and why: the code, its docs, decision records,
+tickets and history. Write down each part and its recorded reason, or "no reason found". Finish
+that list before you open the plan, and post it with the review. If you saw the plan first, say so
+in the review.
 
 You choose what to read and what to ask. If your brief lists sources, questions or conclusions,
 treat them as claims to check, never as the limits of the review, and say in the review that the
@@ -53,9 +64,10 @@ Post it on the ticket:
 - the sources you read, and the ones you know of and did not read;
 - one verdict: approved, or issues found.
 
-The Pointer replies to each finding. Only you close one, in a later round on the ticket, by its
-number. A finding the Pointer disputes, or any wrong direction, goes to Hooman with both sides in
-your words and theirs. Then print `VERDICT <ticket> <approved|not> open=<n> findings=<n>`.
+The Pointer replies to each finding (`shepherd/SKILL.md` section 3, "The plan review loop"). In a
+later round, read the replies and the revised plan, and post each earlier finding by its number as
+closed, open, or disputed, with both sides quoted for a disputed one. Only you close a finding.
+`open` counts the findings that are open or disputed. Then print `VERDICT <ticket> <approved|not> open=<n> findings=<n>`.
 
 ## Review mode
 

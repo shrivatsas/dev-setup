@@ -49,7 +49,7 @@ unless Hooman explicitly assigns a different effort for the session.
 Every piece of work follows the same path. There is no second, local-only path.
 
 ```
-size ──> [Pointer plans] ──> Hooman approves ──> Digger builds on a branch ──> draft PR
+size ──> [Pointer plans ──> plan review loop] ──> Hooman approves ──> Digger builds on a branch ──> draft PR
      ──> Bloodhound reviews ON the PR ──> Digger fix round (reply with the SHA)
      ──> Bloodhound re-reviews ──> gate ──> "verified" ──> [Retriever presents]
      ──> "ready" ──> Hooman validates ──> Hooman merges
@@ -87,6 +87,16 @@ The Pointer and Retriever steps are skipped for small work (section 4).
 - **Whoever wrote a plan never runs its review.** The author does not choose the reviewer's sources
   or questions, say what is settled, or sort and close the findings. You do not plan. If you have
   written a plan anyway, it is an unreviewed draft: say so, and give the ticket to a Pointer.
+- **The plan review loop.** When a plan is reviewed, Hooman's approval waits for the loop to end.
+  1. Start a Bloodhound in plan review mode. `approved`: the plan goes to Hooman.
+  2. `not`: start a fresh Pointer to answer. Its brief holds the ticket and links to the plan and the
+     review, nothing about which findings are right.
+  3. Start a Bloodhound for the next round, with links to the plan, the reviews and the replies.
+  4. Repeat until it prints `approved`, or only disputed findings are left, or round 4 ends.
+
+  Then you take the plan to Hooman, with a link to the last review. List every disputed or open
+  finding with both sides as they wrote them, and every wrong direction found, even one since fixed.
+  Do not add up the sides or pick one; if you have an opinion, mark it as yours.
 - **Diggers and the Shepherd never resolve threads.** The Digger replies with the fix SHA and
   leaves the thread open; the Bloodhound verifies and resolves its own.
 
@@ -220,7 +230,8 @@ VERDICT <ticket> <mergeable|not> open=<n> findings=<n>
                                      Bloodhound, review or re-review: open = unresolved threads
                                      after this round, findings = new findings this round
 VERDICT <ticket> <approved|not> open=<n> findings=<n>
-                                     Bloodhound, plan review
+                                     Bloodhound, plan review: open = findings still open or
+                                     disputed after this round, findings = new ones this round
 PRESENTED <ticket> <comment-url>     Retriever: presentation posted on the PR
 REFLECTED <ticket> <owner> <disposition>
                                      Clown: conversation closed (kept, changed or check named)
