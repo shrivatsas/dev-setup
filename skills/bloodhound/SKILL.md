@@ -24,12 +24,16 @@ the wrong plan, so check the direction before the tasks.
 
 **Before you open the plan**, read the ticket, Hooman's own words and the repo's `AGENTS.md`. The
 plan is on the same ticket, so do not print all the comments. Read the ticket's body, then list the
-comments by id, author and first line only, and open the ones that are not the plan, a reply to a
-review or an earlier review. Your brief gives the plan's comment ids. On GitHub:
+comments by link, author and first line only, and open the ones that are not the plan, a reply to a
+review or an earlier review. Your brief links every one of those, so skip them by link.
 
 ```
+# GitHub
 gh issue view <N> --json title,body
 gh issue view <N> --json comments --jq '.comments[] | [.url, .author.login, (.body | split("\n")[0])] | @tsv'
+# Linear
+linear issue view <ID> --no-comments
+linear issue comment list <ID> --json | jq -r '.nodes[] | [.url, .user.name, (.body | split("\n")[0])] | @tsv'
 ```
 
 Then find for yourself what exists today in that area and why: the code, its docs, decision records,

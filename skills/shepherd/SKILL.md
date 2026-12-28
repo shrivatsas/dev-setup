@@ -91,8 +91,9 @@ The Pointer and Retriever steps are skipped for small work (section 4).
   1. Start a Bloodhound in plan review mode. `approved`: the plan goes to Hooman.
   2. `not`: start a fresh Pointer to answer. Its brief holds the ticket and links to the plan and the
      review, nothing about which findings are right.
-  3. Start a Bloodhound for the next round, with links to the plan, the reviews and the replies.
-  4. Repeat until it prints `approved`, or only disputed findings are left, or round 4 ends.
+  3. Start a Bloodhound for the next round (section 6 says what its brief holds).
+  4. Repeat until it prints `approved`, or only disputed findings are left, or a limit under
+     "Review rounds converge" is reached.
 
   Then you take the plan to Hooman, with a link to the last review. List every disputed or open
   finding with both sides as they wrote them, and every wrong direction found, even one since fixed.
@@ -160,8 +161,9 @@ Every brief has, in this order:
 5. The files this agent owns. Another agent working on them at the same time is a conflict.
 6. For peer reflection only: the named Clown to reply to (section 9).
 
-**A plan review brief holds only** the opening line, the ticket, where the plan is, the mode and
-round, and Hooman's decisions quoted with their dates. No sources, questions, suspected problems or
+**A plan review brief holds only** the opening line, the ticket, the link of every comment that is
+part of the plan, the mode and round, and Hooman's decisions quoted with their dates. From round 2
+it also links every earlier review and reply, saying only which is which. No sources, questions, suspected problems or
 summary of the plan: the Bloodhound finds those itself (`bloodhound/SKILL.md`, plan review mode).
 
 A brief never lists gate commands, "must not" rules, attribution instructions, the last line to

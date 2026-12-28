@@ -172,8 +172,8 @@ skills:
   - name: bloodhound
     path: "bloodhound"
     collection: "local"
-    version: 4
-    sha256: "7d2f9ffebe0bc6bc891d8461a10e9600e68bedc7d1949f196ed011f912b96c9b"
+    version: 5
+    sha256: "7ac81cfde72c2d1b07306ba911736466cfa0caa718c572955b96ce24f203ed13"
     file_count: 1
   - name: brainstorming
     path: "brainstorming"
@@ -481,8 +481,8 @@ skills:
   - name: shepherd
     path: "shepherd"
     collection: "local"
-    version: 10
-    sha256: "38bac097638c1acf6317d4694fcdf864b5265f4ea88d474eef7919e8be67d2f6"
+    version: 11
+    sha256: "485aef58ae19a10dcf15422db80cf50d557147f8c2335168dfde9cc4d30741dc"
     file_count: 2
   - name: ship-learn-next
     path: "ship-learn-next"
