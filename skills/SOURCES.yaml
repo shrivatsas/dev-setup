@@ -172,8 +172,8 @@ skills:
   - name: bloodhound
     path: "bloodhound"
     collection: "local"
-    version: 2
-    sha256: "4b5d2f095b562f625c33420d73c8c0aaebae0e14c3d0c69d0e2d5f1bb4141db8"
+    version: 3
+    sha256: "bdd3ccecda05512a43fffd8f9e8204187a2f923e41bd14ca0e47365264b27cdd"
     file_count: 1
   - name: brainstorming
     path: "brainstorming"
@@ -192,8 +192,8 @@ skills:
   - name: clown
     path: "clown"
     collection: "local"
-    version: 1
-    sha256: "c418dfeec372bcc118e589afa81369ed206219401fd89398fa102d4115a11eff"
+    version: 2
+    sha256: "24a519c4b1599d22c1f99d26adb224c5f2974cca0556b412e002eca09bd7d7bf"
     file_count: 1
   - name: codex
     path: "codex"
@@ -232,8 +232,8 @@ skills:
   - name: digger
     path: "digger"
     collection: "local"
-    version: 4
-    sha256: "9f3aaf8d030b84654c3c4e75d53574d210fe69c36dae36059f51cea4dbc6f249"
+    version: 5
+    sha256: "ca7d690c5f5a9bb52defd93c5ce39fab1ccc3e29bda268cdb753bc6779fcd21a"
     file_count: 1
   - name: dispatching-parallel-agents
     path: "dispatching-parallel-agents"
@@ -358,8 +358,8 @@ skills:
   - name: pointer
     path: "pointer"
     collection: "local"
-    version: 6
-    sha256: "23e74c3a39a04b4cdcc37fe352c841370b31d928801d735ca33be841f8d45dae"
+    version: 7
+    sha256: "a07aa587f8f4f8d0f7bf262c3b2c3df90322eba0aa343fa919f1b3a8ab7b5033"
     file_count: 1
   - name: pre-mortem
     path: "pre-mortem"
@@ -441,8 +441,8 @@ skills:
   - name: retriever
     path: "retriever"
     collection: "local"
-    version: 3
-    sha256: "a8c3b410b27c756b5574d1fb0706631fad756ef2bfe8e3cf878764acc83afa43"
+    version: 4
+    sha256: "3713edec87de3e557a1b7d7aef100077ead7c2b51c18d1a161907eecd0253699"
     file_count: 1
   - name: reviewing-pr-fixes
     path: "reviewing-pr-fixes"
@@ -481,8 +481,8 @@ skills:
   - name: shepherd
     path: "shepherd"
     collection: "local"
-    version: 8
-    sha256: "8161894b80856c45736ef61c9ba05ccc39186f30e4858741c7ee10292e6372f5"
+    version: 9
+    sha256: "a5362c2d49117a794b9ea3d90eefab5f7f5e46b6b630f1e240686a80ccdf8116"
     file_count: 2
   - name: ship-learn-next
     path: "ship-learn-next"
@@ -548,8 +548,8 @@ skills:
   - name: test-signal-vs-waste
     path: "test-signal-vs-waste"
     collection: "local"
-    version: 4
-    sha256: "61d7411f0faa17e0d68e9f56cb1cc0c448b56634fbd253fe587f060a4274f6d9"
+    version: 5
+    sha256: "c6da87734fa18f384a04b3663b03c03960d45381a7e13c602d44e71f9bd64fd8"
     file_count: 2
   - name: testing-anti-patterns
     path: "testing-anti-patterns"
