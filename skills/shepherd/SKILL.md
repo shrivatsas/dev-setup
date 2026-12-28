@@ -92,10 +92,13 @@ The Pointer and Retriever steps are skipped for small work (section 4).
   2. `not`: start a fresh Pointer to answer. Its brief holds the ticket and links to the plan and the
      review, nothing about which findings are right.
   3. Start a Bloodhound for the next round (section 6 says what its brief holds).
-  4. Repeat until it prints `approved`, or only disputed findings are left, or a limit under
-     "Review rounds converge" is reached.
+  4. Repeat from step 2 until one of these: it prints `approved`, only disputed findings are left,
+     `open` has not fallen for two rounds in a row, or round 4 has ended.
 
-  Then you take the plan to Hooman, with a link to the last review. List every disputed or open
+  These are the plan loop's own stops. The re-size under "Review rounds converge" is for pull
+  requests and does not apply here.
+
+  Whichever stop it was, you then take the plan to Hooman, with a link to the last review. List every disputed or open
   finding with both sides as they wrote them, and every wrong direction found, even one since fixed.
   Do not add up the sides or pick one; if you have an opinion, mark it as yours.
 - **Diggers and the Shepherd never resolve threads.** The Digger replies with the fix SHA and
