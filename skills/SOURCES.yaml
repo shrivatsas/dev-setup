@@ -187,8 +187,8 @@ skills:
   - name: pkm-curation
     path: "pkm-curation"
     collection: "local"
-    version: 1
-    sha256: "485a198467a90b476e30e67ee0b9fb7ece1e895a8303f3e629ad24da4b752806"
+    version: 2
+    sha256: "4e1d54d0e4c4c6ab0fc3478c587784c03d16a9c6aee9c6acfd9207d998a34381"
     file_count: 2
   - name: pre-mortem
     path: "pre-mortem"
