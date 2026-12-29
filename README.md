@@ -126,6 +126,18 @@ needs them, so an edit here is live everywhere and nothing can drift:
 
 `./link.sh --check` reports anything unwired, copied, or pointing elsewhere.
 
+Optional skill sets live in `skills-optional/<set>/` and are linked only on request, because
+every linked skill's description is sent with every session. Today there is one set, `aws`
+(the AWS agent toolkit skills: Bedrock, CDK, SageMaker and the rest):
+
+```
+./link.sh --with aws   # core skills plus the aws set
+./link.sh              # core skills only; removes the aws links
+```
+
+`--check` checks a set wherever any of its links are present, so either state passes. Each
+set keeps its own `SOURCES.yaml`.
+
 `plugins/dev-skills/scripts/sync-dev-skills.sh` links only — a copy is what drifts. The
 `SOURCES.yaml` manifest records a monotonic version and checksum per skill and is regenerated
 on every run. It refuses to replace a real directory: move that content into `skills/` instead

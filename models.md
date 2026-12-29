@@ -25,11 +25,14 @@ Use the role's effort unless Hooman explicitly assigns a different effort for th
 | --- | --- | --- |
 | claude | `claude-fable-5-2`, then `claude-opus-5-6` | `claude-sonnet-5-6` |
 | codex | `gpt-6.3-astra` | `gpt-6.2-sol` |
-| pi | none | `deepseek/deepseek-v4.1-flash`, `meta/muse-spark-1.3` |
+| pi | none | `commandcode/deepseek/deepseek-v4.1-flash`, `meta/muse-spark-1.3` |
 | agy | Gemini 4 Neon | Gemini Helium |
 
 - Pi with Command Code (`--provider commandcode`) is available for mid-tier work. Use it
-  first on Pi. Use OpenRouter only when Command Code is out of capacity and the switch is authorized.
+  first on Pi; provider-qualify `deepseek/deepseek-v4.1-flash` (`commandcode/deepseek/deepseek-v4.1-flash`)
+  because the bare id is ambiguous across `commandcode`, `openrouter` and `vercel-ai-gateway` when
+  more than one is authenticated. Use OpenRouter only when Command Code is out of capacity and the
+  switch is authorized.
 - Choose a different model for the Bloodhound, for example Sol after Helium.
   Changing only the account, provider or effort still uses the same model.
 
