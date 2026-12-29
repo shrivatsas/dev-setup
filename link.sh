@@ -7,22 +7,51 @@
 #   ./link.sh            link skills and prompts into every agent directory
 #   ./link.sh --check    report drift only; exit 1 if anything is unwired
 #   ./link.sh --codex-only  sync Codex preferences, instructions, helpers and command rules only
+#   ./link.sh --with aws  also link the optional skill set skills-optional/aws (repeatable)
+#
+# Optional skill sets live in skills-optional/<set>/ and load only when asked for: every
+# linked skill's description is sent with every session, so a set used on a few projects
+# costs context on all of them. A run without --with <set> removes that set's links; --check
+# treats a set as on wherever any of its links already exist.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILLS="$ROOT/skills"
+OPTIONAL="$ROOT/skills-optional"
 PROMPTS="$ROOT/prompts"
 SYNC="$ROOT/plugins/dev-skills/scripts/sync-dev-skills.sh"
 
 CHECK=0
 CODEX_ONLY=0
-for arg in "$@"; do
-  case "$arg" in
-    --check) CHECK=1 ;;
-    --codex-only) CODEX_ONLY=1 ;;
-    *) echo "usage: $0 [--check] [--codex-only]" >&2; exit 2 ;;
+WITH=()
+usage() { echo "usage: $0 [--check] [--codex-only] [--with SET]..." >&2; exit 2; }
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --check) CHECK=1; shift ;;
+    --codex-only) CODEX_ONLY=1; shift ;;
+    --with)
+      [[ $# -ge 2 ]] || usage
+      [[ -d "$OPTIONAL/$2" ]] || { echo "no optional skill set: $2 (have: $(ls "$OPTIONAL" | tr '\n' ' '))" >&2; exit 2; }
+      WITH+=("$2"); shift 2 ;;
+    *) usage ;;
   esac
 done
+
+wanted_set() {
+  local w
+  for w in ${WITH[@]+"${WITH[@]}"}; do [[ "$w" == "$1" ]] && return 0; done
+  return 1
+}
+
+# Is any skill of optional set $2 linked into directory $1?
+set_linked() {
+  local entry
+  for entry in "$1"/*; do
+    [[ -L "$entry" ]] || continue
+    case "$(readlink "$entry")" in "$OPTIONAL/$2"/*) return 0 ;; esac
+  done
+  return 1
+}
 
 # Skill directories per agent:
 #   ~/.agents/skills, ~/.claude/skills, ~/.codex/skills — pi, claude and codex all read more
@@ -51,23 +80,35 @@ PROMPT_TARGETS=(
 
 fail=0
 
+check_source() {
+  local dir="$1" root="$2" src name dst
+  for src in "$root"/*/; do
+    name="$(basename "$src")"
+    [[ -f "$src/SKILL.md" ]] || continue
+    dst="$dir/$name"
+    if [[ -L "$dst" ]]; then
+      [[ "$(readlink "$dst")" == "${src%/}" ]] && continue
+      echo "drift    ${dir/#$HOME/\~}/$name -> $(readlink "$dst")"
+      fail=1
+    elif [[ -e "$dst" ]]; then
+      echo "copy     ${dir/#$HOME/\~}/$name (real path, not a link)"
+      fail=1
+    else
+      echo "missing  ${dir/#$HOME/\~}/$name"
+      fail=1
+    fi
+  done
+}
+
 link_skills() {
+  local set setdir
   for dir in "${SKILL_TARGETS[@]}"; do
     if [[ "$CHECK" -eq 1 ]]; then
-      for src in "$SKILLS"/*/; do
-        name="$(basename "$src")"
-        [[ -f "$src/SKILL.md" ]] || continue
-        dst="$dir/$name"
-        if [[ -L "$dst" ]]; then
-          [[ "$(readlink "$dst")" == "${src%/}" ]] && continue
-          echo "drift    ${dir/#$HOME/\~}/$name -> $(readlink "$dst")"
-          fail=1
-        elif [[ -e "$dst" ]]; then
-          echo "copy     ${dir/#$HOME/\~}/$name (real path, not a link)"
-          fail=1
-        else
-          echo "missing  ${dir/#$HOME/\~}/$name"
-          fail=1
+      check_source "$dir" "$SKILLS"
+      for setdir in "$OPTIONAL"/*/; do
+        set="$(basename "$setdir")"
+        if wanted_set "$set" || set_linked "$dir" "$set"; then
+          check_source "$dir" "${setdir%/}"
         fi
       done
       if [[ -d "$dir" ]]; then
@@ -76,7 +117,7 @@ link_skills() {
         for entry in "$dir"/*; do
           [[ -L "$entry" ]] || continue
           target="$(readlink "$entry")"
-          case "$target" in "$SKILLS"/*) ;; *) continue ;; esac
+          case "$target" in "$SKILLS"/*|"$OPTIONAL"/*) ;; *) continue ;; esac
           [[ -e "$target" ]] && continue
           echo "orphan   ${entry/#$HOME/\~} (link to a removed skill)"
           fail=1
@@ -85,6 +126,18 @@ link_skills() {
     else
       echo "== ${dir/#$HOME/\~}"
       "$SYNC" --target "$dir" --prune --force >/dev/null
+      for setdir in "$OPTIONAL"/*/; do
+        set="$(basename "$setdir")"
+        if wanted_set "$set"; then
+          "$SYNC" --source "${setdir%/}" --target "$dir" --prune --force >/dev/null
+          echo "   + $set"
+        else
+          for entry in "$dir"/*; do
+            [[ -L "$entry" ]] || continue
+            case "$(readlink "$entry")" in "$OPTIONAL/$set"/*) rm -f "$entry" ;; esac
+          done
+        fi
+      done
     fi
   done
 }

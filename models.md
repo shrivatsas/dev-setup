@@ -8,7 +8,7 @@ If an id stops working, the harness refuses to start and says so — that is the
 | planning, architecture | `claude-opus-5-5` | claude | effort `high` — claude has no effort arg, set it in the session |
 | implementation | `claude-opus-5-5`, `claude-sonnet-5-5` | claude | |
 | implementation | `gpt-6-astra` | codex | effort `medium`; levels `low…ultra` |
-| review, code | `deepseek/deepseek-v4.1-flash` | pi | via commandcode |
+| review, code | `commandcode/deepseek/deepseek-v4.1-flash` | pi | provider-qualified: the bare id is ambiguous across commandcode, openrouter and vercel-ai-gateway |
 | review, design | `google/gemini-4-argon` | pi | |
 | review, design | `meta/muse-spark-1.3` | pi | also `meta/muse-spark-1.3-contributor` |
 
@@ -23,7 +23,7 @@ Ids verified against the harnesses' own listings where that is possible:
 A pane's model is fixed when the agent starts, so pick the model when you start it:
 
 ```bash
-herdr agent start review --kind pi     --pane wN:p4Y -- --model deepseek/deepseek-v4.1-flash
+herdr agent start review --kind pi     --pane wN:p4Y -- --model commandcode/deepseek/deepseek-v4.1-flash
 herdr agent start design --kind claude --pane wN:p4Y -- --model claude-opus-5-5
 herdr agent start impl   --kind codex  --pane wN:p4Y -- -m gpt-6-astra -c model_reasoning_effort=medium
 ```
