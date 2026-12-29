@@ -33,10 +33,12 @@ Prefer small, reviewable edits when the user asks for staged work. For bulk cura
 
 3. Normalize link titles.
    - Replace raw URLs and URL-as-title labels with readable titles.
-   - Replace leftover Logseq media/embed macros (`{{twitter ...}}`, `{{video ...}}`) with Markdown links. Use `[X post by handle](https://x.com/handle/status/...)` for `{{twitter ...}}`. For `{{video ...}}`, `{{youtube ...}}`, raw YouTube URLs, and generic labels like `YouTube video`, use the resolved video/playlist title when possible, e.g. `[Readable Talk Title](https://youtube...)`.
+   - **Never file a link under a generic title** such as `X post by handle`, `YouTube video`, `LinkedIn post`, `Article`, or a bare domain. Recover the real title first; if it cannot be recovered, do not file it: put it in `TODO.md` under `- Inaccessible` (or ask the user for the title) and say so. This overrides every "temporary label" fallback below.
+   - Resolve X posts and X articles to their real text/title: X oEmbed, then `https://api.fxtwitter.com/<handle>/status/<id>` (its `tweet.article.title` carries X article titles, and `tweet.text` the post). A post whose text is only a `t.co` link usually points to an X article behind a login wall; use the fxtwitter title.
+   - Replace leftover Logseq media/embed macros (`{{twitter ...}}`, `{{video ...}}`) with Markdown links titled with the post's real text or article title, plus the creator handle in parentheses when useful, e.g. `[Real post text or article title (handle)](https://x.com/handle/status/...)` for `{{twitter ...}}`. For `{{video ...}}`, `{{youtube ...}}`, raw YouTube URLs, and generic labels like `YouTube video`, use the resolved video/playlist title when possible, e.g. `[Readable Talk Title](https://youtube...)`.
    - Remove tracking hash suffixes and generated IDs from titles, while preserving the original URL.
    - Keep acronym casing correct: AI, LLM, RAG, MCP, SQL, dbt, API, APIs, HTTP, JSON, XML, SSO, CSS, AWS, DynamoDB, GitHub, OpenAI, DuckDB, PySpark, YAML, DSL.
-   - Dereference shortlinks such as `t.co` when possible. If blocked, say so and use a temporary source label.
+   - Dereference shortlinks such as `t.co` when possible. If blocked, say so and leave the link in `TODO.md` under `- Inaccessible` rather than filing it with a placeholder label.
    - For YouTube, prefer oEmbed or page metadata to recover the real title. If title lookup is blocked, use nearby context or the page title as a conservative label; for channel URLs, use `Creator YouTube channel` rather than pretending it is a video.
 
 4. Place links semantically.
@@ -50,7 +52,7 @@ Prefer small, reviewable edits when the user asks for staged work. For bulk cura
    - Add topic tags when the title, surrounding heading, or resolved target gives enough evidence.
    - For opaque X/Twitter/social posts, tag by creator handle when the content cannot be inferred.
    - Do not add generic media tags such as `[[Video]]` merely because a link points to YouTube or another video host. Prefer semantic page placement and topic tags such as `[[RAG]]`, `[[SQLMesh]]`, or `[[Compliance]]`.
-   - For unresolved or opaque links, use the best source-style label and avoid overclaiming.
+   - For unresolved or opaque links, do not invent or use a generic label (see the title rule above); keep them in `TODO.md` under `- Inaccessible` and avoid overclaiming.
 
 6. Move backlog items into topic pages when asked.
    - Treat `TODO.md` as an inbox, not the final home for well-classified links.
