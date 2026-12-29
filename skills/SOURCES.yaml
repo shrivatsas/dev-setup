@@ -191,8 +191,8 @@ skills:
   - name: pkm-curation
     path: "pkm-curation"
     collection: "local"
-    version: 1
-    sha256: "485a198467a90b476e30e67ee0b9fb7ece1e895a8303f3e629ad24da4b752806"
+    version: 4
+    sha256: "35cb386c1f713661c75a903f2c45413cfbfdc183809b5be0036e0ab1b7d4bdf7"
     file_count: 2
   - name: pointer
     path: "pointer"
