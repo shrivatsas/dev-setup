@@ -45,6 +45,14 @@ Append the extension ID to `vscode-extensions.txt`.
 ### Adding a Python package
 Append to `conda-packages.txt`.
 
+## This repository is public
+
+Nothing private goes in a file, commit message, PR title, PR description or PR comment here:
+no organisation, client or customer names, no mapping of accounts to organisations, no
+subscription or plan status, no ticket ids from private trackers, no private plugin or repo
+names. Write placeholders (`<account>`, `PROJ-123`). The real mapping lives in Hooman's personal
+agent instructions, outside this repo.
+
 ## Notes
 
 - Scripts are designed for fresh machine setup, not incremental updates
