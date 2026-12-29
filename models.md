@@ -50,11 +50,11 @@ so pick the account as well as the model.
 
 - **Which account serves which org, and which accounts have an active subscription, are not
   written here.** This repo is public. The mapping lives in Hooman's personal agent instructions.
-- **Check capacity before you start an agent.** Use the Model Capacity pane (herdr action
-  `open-capacity`). Missing entries mean unknown capacity. For agy, run `agy usage` directly
-  and check both the short and weekly limits for Gemini, even if the pane omits agy.
-  Keep agy eligible when it has room. Check Pi's selected provider separately. A catalog
-  entry alone establishes neither quota nor permission to run.
+- **Check capacity before you start an agent.** Check live usage through the active runner and
+  each harness directly (for example `agy usage` for both the short and weekly Gemini limits;
+  check Pi's selected provider separately). Missing entries mean unknown capacity. Keep agy
+  eligible when it has room. A catalog entry alone establishes neither quota nor permission to
+  run.
 - **Models can differ by account.** An account's own model list is the check, for example
   `~/.codex-accounts/<account>/models_cache.json` for codex.
 
@@ -70,20 +70,10 @@ Ids verified against the harnesses' own listings where that is possible:
 ## Launching
 
 Pick the model by tier and apply the role's effort at launch. For agy, the launch ID
-includes the effort. Choose an available variant that matches the assignment.
+includes the effort; choose an available variant that matches the assignment.
 
-The full start command is in the Shepherd skill, section 7. Per harness:
-
-```bash
-paseo run ... --provider claude/claude-fable-5-2 --thinking high                  # Pointer
-paseo run ... --provider claude/claude-sonnet-5-6 --thinking medium --mode auto   # Digger
-paseo run ... --provider codex/gpt-6.3-astra --thinking high                      # Pointer
-paseo run ... --provider codex/gpt-6.2-sol --thinking high                        # Bloodhound
-paseo run ... --provider antigravity/gemini-4-neon --thinking high --mode accept-edits
-```
-
-`paseo provider ls` lists the providers. A Paseo plugin may choose the account and ignore `--env`;
-check which one was used after every start.
+Runner-specific launch syntax, provider flags, and account-selection checks live in the active
+runner reference beside `skills/shepherd/SKILL.md`.
 
 claude reads its skills from inside that config dir, so `link.sh` links each account's
 `skills/` too. The default `~/.claude` profile has an expired OAuth session: run claude with
@@ -93,5 +83,5 @@ codex cannot load skills by name: prompt it to read the role's `SKILL.md` by pat
 
 ## Running a review
 
-Follow [Shepherd §7](skills/shepherd/SKILL.md#7-running-agents-in-paseo) for a fresh
-headless session and [Bloodhound](skills/bloodhound/SKILL.md) for the review mode and destination.
+Follow [Shepherd §7](skills/shepherd/SKILL.md#7-running-agents) for starting a fresh
+review session and [Bloodhound](skills/bloodhound/SKILL.md) for the review mode and destination.

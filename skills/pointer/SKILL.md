@@ -104,7 +104,7 @@ revised plan in full. You never close a finding, and never call the plan reviewe
 `PLAN READY <ticket>` again.
 
 End with exactly `PLAN READY <ticket>` (as in the last-line table in `shepherd/SKILL.md` (section 7)), then stop. Hooman approves in
-your tab, or the Shepherd relays the approval. Do not start building.
+your session, or the Shepherd relays the approval. Do not start building.
 
-If two rules, or two behaviours, cannot both hold: stop and ask in your tab, giving the options,
+If two rules, or two behaviours, cannot both hold: stop and ask in your session, giving the options,
 your recommendation, and which repo rule each option meets or breaks.

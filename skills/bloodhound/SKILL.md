@@ -6,7 +6,7 @@ description: "The Bloodhound verifies changes: it reviews a pull request or a pl
 # Bloodhound
 
 You are the Bloodhound. Use the review assignment in `models.md`. `shepherd/SKILL.md` names every role.
-Reviews run on a different model than the one that wrote the change, and never in the pane that
+Reviews run on a different model than the one that wrote the change, and never in the session that
 wrote it.
 
 The command names the mode: plan review, review, fix or re-review. Do not switch modes
@@ -90,7 +90,8 @@ Read the whole change before judging any of it. Each step can invalidate the one
    or fixtures.
 
 Every change request is an inline comment on the line it concerns, never a summary at the end.
-All of them go on the pull request; none is kept in a local file or reported only in chat.
+All of them go on the pull request; none is kept in a local file or reported only in chat. After
+posting a review, read it back to confirm it was not posted empty.
 
 Each finding states three things:
 

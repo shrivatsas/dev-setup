@@ -12,9 +12,8 @@ report. Hooman talks to you and to each agent in the active runner.
 The repo's `AGENTS.md` is the authority for repo rules. This skill is how the work is run; where
 the two disagree, `AGENTS.md` wins and you tell Hooman.
 
-Files beside this skill:
-- `paseo.md`: active runner reference (launching, inspecting, messaging, usage and archiving).
-- `herdr.md`: legacy runner reference, only for tabs still open there. Start nothing new in herdr.
+Runner references live beside this skill (one file per runner for launching, inspecting,
+messaging, usage, waiting and cleanup). Read the active runner file before starting.
 
 Which model runs on which harness and account is in dev-setup's `models.md`. This skill names
 tiers and efforts only, never models.
@@ -133,10 +132,9 @@ The Pointer and Retriever steps are skipped for small work (section 4).
 - **Fresh session per round.** Every plan, build, review round, fix round and merge-of-main
   runs in a new agent session started from a written brief. Never reuse a session across rounds.
 - **One Digger per piece of code.** Never two Diggers on the same files at once.
-- **Capacity.** Count inherited workers, headless reviews and outstanding background work
-  against Hooman's limit. Before each launch check live usage (per the active runner file)
-  and follow the role preferences and provider checks in `models.md`. Run `agy usage` even
-  when it omits agy. Include Pi with Command Code among the available choices.
+- **Capacity.** Count inherited workers, active reviews and outstanding background work
+  against Hooman's limit. Before each launch check live usage (per the active runner file
+  and `models.md`) and follow the role preferences and provider checks in `models.md`.
   Tell Hooman which account or provider you used.
 - **Memory.** Check `free -g` before starting an agent or a gate. A full gate needs the machine
   to itself and runs one at a time across the machine.
@@ -156,7 +154,7 @@ Every brief has, in this order:
 1. This opening line, for every harness: "You have not read the skill. Read `<absolute path to
    the role's SKILL.md>` now; do not work from this brief alone."
 2. The ticket, PR number, branch and head SHA; for a review or fix round, its round number and
-   mode.
+   mode; and whether to run the repo's full gate this round (do not copy the gate command).
 3. What is already ruled out or decided, with Hooman's words where Hooman decided it. For medium
    and large work, a link to the approved plan on the ticket. For small work, the short task.
 4. **The `AGENTS.md` rules that apply to this task, by heading.** For example: a merge that
@@ -181,21 +179,20 @@ reads the brief in full even when its workspace starts at the main repo.
 
 ## 7. Running agents
 
-Every agent, Bloodhounds included, runs as a visible worker linked to one of Hooman's
-pre-defined workspaces (never creating a new workspace or project per run, and never hidden in the
-background so Hooman can inspect and interact with any worker directly). Title each with its role,
-ticket and job, for example `Digger PROJ-123 fix round 2`.
+Every agent, Bloodhounds included, runs as a visible worker (never hidden in the background) so
+Hooman can inspect and interact with any worker directly. Title each with its role, ticket and
+job, for example `Digger PROJ-123 fix round 2`.
 
-Use the active runner file beside this skill (`paseo.md` currently; `herdr.md` only for tabs still
-open there) for exact launch, list, log, messaging, usage, wait and archive commands.
+Use the active runner file beside this skill for exact launch, list, log, messaging, usage,
+waiting, workspace and cleanup commands.
 
 - Check live account usage and capacity before launching, and verify the account actually used
   when the runner selects accounts dynamically.
 - A background wait command's own exit code is not the job's. Read the `.exit` file a gate writes.
 - An agent can go idle while its tools still run. Confirm the last line, any background result and
-  the pushed head before archiving the agent (and never archive Hooman's pre-defined workspace).
+  the pushed head before closing or cleaning up the worker.
 - If Hooman is talking to an agent, do not send it anything until they are done.
-- Archive only agents you started. Stop only agents you started.
+- Close or stop only agents you started.
 
 ### Worktrees
 
@@ -212,16 +209,16 @@ workspace/worktree creation, and keep the primary checkout clean on `main`.
 - **Verification (Bloodhound):** run in a separate review worktree detached at the pushed head
   under review (`git worktree add --detach ../<repo>.worktrees/review-<ticket> <sha>`, or
   `git -C <worktree> fetch origin && git -C <worktree> checkout --detach <sha>`), never in the
-  Digger's worktree. Its findings go on the PR; its brief asks it to read its post back, since a
-  review can be posted empty. A run that ends without a `VERDICT` line counts as `NEEDS CONTEXT`.
+  Digger's worktree. Its findings go on the PR. A run that ends without a `VERDICT` line counts
+  as `NEEDS CONTEXT`.
 - **Presentation (Retriever):** run in a separate worktree detached at the verified pushed head,
   with its own environment setup.
 - **Environment isolation:** each worktree sets up its own environment (`.env`, dependencies) and
   never borrows another checkout's `.venv`, `node_modules` or `.env`.
-- **Startup `cwd`:** because the runner binds every session to Hooman's pre-defined workspace
-  (whose directory is typically the primary checkout), create or update `<worktree>` first, write
-  the brief at `<worktree>/.tmp/handoffs/<brief>.md`, pass that absolute path in the launch
-  prompt, and name `<worktree>` in the brief so the agent `cd`s into it and touches nothing else.
+- **Startup `cwd`:** an agent session may start in the primary checkout rather than `<worktree>`
+  (depending on the active runner). Create or update `<worktree>` first, write the brief at
+  `<worktree>/.tmp/handoffs/<brief>.md`, pass that absolute path in the launch prompt, and name
+  `<worktree>` in the brief so the agent `cd`s into it and touches nothing else.
 - **Cleanup:** remove temporary worktrees (`git worktree remove --force ../<repo>.worktrees/<slug>`)
   once a PR merges or a wave closes.
 
@@ -255,7 +252,7 @@ Briefs never state these lines; each role skill does. An agent that settles with
 lines needs a check for unfinished work. Once its tools finish, verify the result at the
 destination. Treat a missing result as `NEEDS CONTEXT` and follow section 5 before restarting.
 
-Section 7's waiting command finds it by the ticket id, so the table in a brief or skill never matches.
+The active runner's waiting command finds it by the ticket id, so the table in a brief or skill never matches.
 
 ## 8. Tracking: which tracker, where plans live
 
@@ -310,7 +307,7 @@ Give Clown a reflection brief: skill path, ticket, original goal, concrete examp
 artifact, owner’s live agent name, and the Clown and Shepherd return addresses. The reflection
 brief replaces the build/review brief. The owner can be Shepherd. Keep running the wave while
 the pair exchanges questions in the same sessions. Retain the owner’s session through the exchange.
-Archive your Clown after its completion signal and settled status.
+Close or clean up your Clown (per the active runner reference) after its completion signal and settled status.
 
 ## 10. What lasts and what does not
 
@@ -347,11 +344,14 @@ Archive your Clown after its completion signal and settled status.
 - [ ] The full gate passed in one run on the pushed head; the log path is noted.
 - [ ] The PR merges cleanly with main, or main has been merged in and that merge was reviewed.
 - [ ] A stacked PR updated after its base was squash-merged: never resolve with `-s ours` (or
-      "take ours") unless `git merge-base --is-ancestor <base branch's final head> HEAD` printed an
-      explicit yes (`&& echo yes || echo NO`). A check that prints nothing is a no. Otherwise a
-      Digger merges main for real. After the merge, `git diff <base's final head> HEAD` must show
-      only this PR's own changes. (2026-12-15: an `-s ours` merge on a branch that held an older
-      copy of its base reverted the base's last two commits on main.)
+      "take ours") unless **both** `<base branch's final head>` is an ancestor of `HEAD`
+      (`git merge-base --is-ancestor <base branch's final head> HEAD && echo yes || echo NO`)
+      **and** `origin/main` holds nothing beyond `<base branch's final head>`
+      (`git diff --quiet <base branch's final head> origin/main && echo yes || echo NO`). A check
+      that prints nothing is a no. Otherwise a Digger merges `origin/main` for real. After the
+      merge, `git diff origin/main HEAD` must show only this PR's own changes. (2026-12-15: an
+      `-s ours` merge on a branch that held an older copy of its base reverted the base's last
+      two commits on `main`.)
 - [ ] The PR description states what it does, what the user sees, counts that are current, and
       what is not verified.
 - [ ] Medium or large work, once verified: the Retriever's presentation is posted on the PR for the pushed head,

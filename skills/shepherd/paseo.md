@@ -31,8 +31,15 @@ paseo send <id> "<answer>" --no-wait       # missing context, or an agent idle b
 paseo archive <id>                         # when its result is verified (agent only, never the workspace)
 ```
 
-- Models and efforts come from `models.md`. A Claude Digger needs `--mode auto`; an Antigravity one
-  `--mode accept-edits`. `paseo provider ls` lists what is there.
+- Models and efforts come from `models.md`. `paseo provider ls` lists available providers.
+  Per-harness flags (Claude Diggers need `--mode auto`; Antigravity ones `--mode accept-edits`):
+
+  ```bash
+  paseo run ... --provider claude/<model> --thinking <effort>                     # Pointer / Bloodhound
+  paseo run ... --provider claude/<model> --thinking <effort> --mode auto         # Digger
+  paseo run ... --provider codex/<model> --thinking <effort>
+  paseo run ... --provider antigravity/<model> --thinking <effort> --mode accept-edits
+  ```
 - Do not wrap `paseo run` in a short timeout: it can cut the start off and leave an idle agent.
 - **Accounts and usage.** Check live usage (`paseo usage`) before each launch. A Paseo plugin may
   choose the account and ignore `--env`; after each start read the plugin's log
