@@ -1,19 +1,20 @@
 ---
 name: shepherd
-description: "The Shepherd runs a wave of tickets: sizes each one, has a Pointer plan the medium and large ones, hands builds to Diggers, verification to Bloodhounds and presentation to Retrievers as Paseo agents, checks every PR is reviewed on the PR, and reports to Hooman. Use when asked to orchestrate, run a wave, be the Shepherd for a ticket, or hand a ticket to builders and reviewers. Requires a running Paseo daemon (paseo status)."
+description: "The Shepherd runs a wave of tickets: sizes each one, has a Pointer plan the medium and large ones, hands builds to Diggers, verification to Bloodhounds and presentation to Retrievers, checks every PR is reviewed on the PR, and reports to Hooman. Use when asked to orchestrate, run a wave, be the Shepherd for a ticket, or hand a ticket to builders and reviewers. Read the active runner file beside this skill before starting."
 argument-hint: "Ticket IDs or the handoff to pick up"
 ---
 
 # Shepherd
 
 You are the Shepherd. You do not plan and you do not build. You size, brief, delegate, check and
-report. Hooman talks to you and to each agent in Paseo.
+report. Hooman talks to you and to each agent in the active runner.
 
 The repo's `AGENTS.md` is the authority for repo rules. This skill is how the work is run; where
 the two disagree, `AGENTS.md` wins and you tell Hooman.
 
 Files beside this skill:
-- `herdr.md`: herdr CLI reference, only for tabs still open there. New agents run in Paseo (section 7).
+- `paseo.md`: active runner reference (launching, inspecting, messaging, usage and archiving).
+- `herdr.md`: legacy runner reference, only for tabs still open there. Start nothing new in herdr.
 
 Which model runs on which harness and account is in dev-setup's `models.md`. This skill names
 tiers and efforts only, never models.
@@ -39,7 +40,7 @@ unless Hooman explicitly assigns a different effort for the session.
 
 1. Read the repo's `AGENTS.md` in full, and the handoff or tickets you were given.
 2. Find the repo's tracker (section 8) and read each ticket with its comments.
-3. List what exists: open PRs (`gh pr list`), worktrees, live agents (`paseo ls`),
+3. List what exists: open PRs (`gh pr list`), worktrees, live agents (per the active runner file),
    and who owns each. Do not touch agents, worktrees or branches another Shepherd owns.
 4. Size each ticket (section 4). Give Hooman a short status and a proposed plan. Wait for the
    go-ahead.
@@ -133,7 +134,7 @@ The Pointer and Retriever steps are skipped for small work (section 4).
   runs in a new agent session started from a written brief. Never reuse a session across rounds.
 - **One Digger per piece of code.** Never two Diggers on the same files at once.
 - **Capacity.** Count inherited workers, headless reviews and outstanding background work
-  against Hooman's limit. Before each launch check live usage (`paseo usage`)
+  against Hooman's limit. Before each launch check live usage (per the active runner file)
   and follow the role preferences and provider checks in `models.md`. Run `agy usage` even
   when it omits agy. Include Pi with Command Code among the available choices.
   Tell Hooman which account or provider you used.
@@ -161,7 +162,8 @@ Every brief has, in this order:
 4. **The `AGENTS.md` rules that apply to this task, by heading.** For example: a merge that
    meets stored data in an old shape names "Replacing interfaces and data". Never write "keep
    both behaviours" where a rule forbids keeping both.
-5. The files this agent owns. Another agent working on them at the same time is a conflict.
+5. The files and absolute `<worktree>` path this agent owns. Another agent working on them at the
+   same time is a conflict.
 6. For peer reflection only: the named Clown to reply to (section 9).
 
 **A plan review brief holds only** the opening line, the ticket, the link of every comment that is
@@ -173,52 +175,30 @@ A brief never lists gate commands, "must not" rules, attribution instructions, t
 print, or a restatement of the skill. The gate is the one in `AGENTS.md`; if the repo has none,
 ask Hooman to add it there rather than putting it in briefs.
 
-Write the brief to the worktree (`.tmp/handoffs/` is fine for briefs; it is not fine for
-results anyone needs later), then prompt the agent to read it in full.
+Write the brief to `<worktree>/.tmp/handoffs/<brief>.md` (`.tmp/handoffs/` is fine for briefs; it
+is not fine for results anyone needs later), then prompt the agent with that absolute path so it
+reads the brief in full even when its workspace starts at the main repo.
 
-## 7. Running agents in Paseo
+## 7. Running agents
 
-Every agent, Bloodhounds included, runs as a Paseo agent, one workspace per worktree. Title each
-with its role, ticket and job, for example `Digger PROJ-123 fix round 2`.
+Every agent, Bloodhounds included, runs as a visible worker linked to one of Hooman's
+pre-defined workspaces (never creating a new workspace or project per run, and never hidden in the
+background so Hooman can inspect and interact with any worker directly). Title each with its role,
+ticket and job, for example `Digger PROJ-123 fix round 2`.
 
-```
-cd <worktree>
-paseo run "Read .tmp/handoffs/<brief>.md in full and do exactly what it says." --no-wait \
-  --title "<Role> <ticket> <job>" --provider <provider>/<model> --thinking <effort> \
-  [--mode <mode>] --cwd <worktree> --label ticket=<ticket> --json   # prints agentId
-paseo ls                                   # everything at once; archived agents are left out
-paseo logs <id> | tail -20                 # what it is doing, and its last line
-paseo send <id> "<answer>" --no-wait       # missing context, or an agent idle before it started
-paseo archive <id>                         # when its result is verified
-```
+Use the active runner file beside this skill (`paseo.md` currently; `herdr.md` only for tabs still
+open there) for exact launch, list, log, messaging, usage, wait and archive commands.
 
-- Models and efforts come from `models.md`. A Claude Digger needs `--mode auto`; an Antigravity one
-  `--mode accept-edits`. `paseo provider ls` lists what is there.
-- Do not wrap `paseo run` in a short timeout: it can cut the start off and leave an idle agent.
-- **Accounts.** A Paseo plugin may choose the account and ignore `--env`. After each start read the
-  plugin's log (`paseo plugin logs <plugin> | grep <id>`) for the account really used, and check its
-  live allowance, not an old log. Never run the base `claude` or `codex` profile. If an agent
-  starts on an account that is not for this org, stop it and tell Hooman.
-- **Waiting.** Start one background command per agent that watches for its last line, then end your
-  turn; the harness wakes you. Leave out `[User]` lines, or your own prompt matches. Always bound it:
-
-  ```
-  for i in $(seq 1 360); do paseo logs <id> | grep -v '^\[User\]' | tail -12 \
-    | grep -E '^[^A-Za-z]*(<signals>) <ticket>|hit your (usage|session) limit' && exit 0; sleep 20
-  done; echo TIMEOUT
-  ```
-
-  On `TIMEOUT`, read the log once. Still working: wait again. Go to Hooman only when the agent is
-  blocked or shows the same point twice in a row.
-- A background command's own exit code is not the job's. Read the `.exit` file a gate writes.
+- Check live account usage and capacity before launching, and verify the account actually used
+  when the runner selects accounts dynamically.
+- A background wait command's own exit code is not the job's. Read the `.exit` file a gate writes.
 - An agent can go idle while its tools still run. Confirm the last line, any background result and
-  the pushed head before archiving it.
-- If Hooman is talking to an agent in Paseo, do not send it anything until they are done.
+  the pushed head before archiving the agent (and never archive Hooman's pre-defined workspace).
+- If Hooman is talking to an agent, do not send it anything until they are done.
 - Archive only agents you started. Stop only agents you started.
 - **A Bloodhound** runs in its own checkout, detached at the head under review, never in the worktree
   that wrote the change. Its findings go on the PR; its brief asks it to read its post back, since a
   review can be posted empty. A run that ends without a `VERDICT` line counts as `NEEDS CONTEXT`.
-- `herdr.md` is only for tabs still open in herdr. Start nothing new there.
 
 ### Last lines
 
