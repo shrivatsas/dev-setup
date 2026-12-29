@@ -16,8 +16,9 @@ again before you write code.
 
 ## Setup
 
-- Your worktree is the only checkout you touch. Never commit, stage or check out in the primary
-  checkout or another worktree. Never start on `main`.
+- First `cd` into the `<worktree>` path named in your brief (your session may start at the
+  primary checkout). Your worktree is the only checkout you touch. Never commit, stage or check
+  out in the primary checkout or another worktree. Never start on `main`.
 - Set up the environment the way the repo documents (for example copy `.env`, then
   `mise trust && mise run setup`). Never borrow another checkout's environment.
 - Read `AGENTS.md` in full, then the docs your brief names.

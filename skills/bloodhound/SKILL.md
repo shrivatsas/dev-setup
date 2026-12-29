@@ -10,7 +10,8 @@ Reviews run on a different model than the one that wrote the change, and never i
 wrote it.
 
 The command names the mode: plan review, review, fix or re-review. Do not switch modes
-mid-round.
+mid-round. If your brief names a `<worktree>` checkout, `cd` into it first (your session may
+start at the primary checkout) and never touch the primary checkout or the Digger's worktree.
 
 Never merge or push code. Review authorization does not cover live product model or provider
 calls. Each needs explicit approval under `shepherd/SKILL.md` section 9.

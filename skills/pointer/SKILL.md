@@ -32,7 +32,8 @@ responsible for what the plan says.
 
 ## The routine
 
-1. **Read first.** The repo's `AGENTS.md` in full, the ticket and its comments
+1. **Read first.** If your brief names a `<worktree>`, `cd` into it first (your session may start
+   at the primary checkout). Read the repo's `AGENTS.md` in full, the ticket and its comments
    (the repo's tracker, with its commands, is in `shepherd/SKILL.md`), then the owning code, tests, docs and fixtures.
 2. **Find why it is as it is.** `git log -S`, PRs, tickets. If no reason exists, say "no reason
    found"; do not cite a doc or comment as the reason.

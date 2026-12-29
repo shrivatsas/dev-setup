@@ -27,7 +27,8 @@ verified work only.
 
 1. **Read what was asked, not what was claimed.** The done-when items in the plan or ticket are
    your checklist. The Digger's PR body is a claim, not evidence.
-2. **Set up the real thing.** Check out the pushed head in your own worktree. Set up the
+2. **Set up the real thing.** `cd` into the `<worktree>` named in your brief (your session may
+   start at the primary checkout) and verify it is detached at the pushed head. Set up the
    environment the way the repo documents. Use the `run` skill if it is installed; otherwise the
    run command the repo's `README.md` or `AGENTS.md` documents. Launch the app or command and
    drive it. Never borrow another checkout's environment.

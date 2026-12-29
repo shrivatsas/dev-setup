@@ -196,9 +196,34 @@ open there) for exact launch, list, log, messaging, usage, wait and archive comm
   the pushed head before archiving the agent (and never archive Hooman's pre-defined workspace).
 - If Hooman is talking to an agent, do not send it anything until they are done.
 - Archive only agents you started. Stop only agents you started.
-- **A Bloodhound** runs in its own checkout, detached at the head under review, never in the worktree
-  that wrote the change. Its findings go on the PR; its brief asks it to read its post back, since a
+
+### Worktrees
+
+Worktree lifecycle is part of orchestration, independent of the runner and repo docs. Create and
+manage git worktrees explicitly beside the primary checkout rather than through the runner's
+workspace/worktree creation, and keep the primary checkout clean on `main`.
+
+- **Location:** sibling directory beside the primary checkout, `../<repo>.worktrees/<slug>`.
+- **Build and fix rounds (Digger):** one branch and worktree per ticket
+  (`git worktree add -b <slug> ../<repo>.worktrees/<slug> main`). Reuse that branch worktree across
+  fix rounds and merges of `main`, launching a fresh agent session per round.
+- **Planning (Pointer):** read in a clean worktree detached at `main` (or the ticket's base ref),
+  never in a Digger's active branch worktree and never modifying the primary checkout.
+- **Verification (Bloodhound):** run in a separate review worktree detached at the pushed head
+  under review (`git worktree add --detach ../<repo>.worktrees/review-<ticket> <sha>`, or
+  `git -C <worktree> fetch origin && git -C <worktree> checkout --detach <sha>`), never in the
+  Digger's worktree. Its findings go on the PR; its brief asks it to read its post back, since a
   review can be posted empty. A run that ends without a `VERDICT` line counts as `NEEDS CONTEXT`.
+- **Presentation (Retriever):** run in a separate worktree detached at the verified pushed head,
+  with its own environment setup.
+- **Environment isolation:** each worktree sets up its own environment (`.env`, dependencies) and
+  never borrows another checkout's `.venv`, `node_modules` or `.env`.
+- **Startup `cwd`:** because the runner binds every session to Hooman's pre-defined workspace
+  (whose directory is typically the primary checkout), create or update `<worktree>` first, write
+  the brief at `<worktree>/.tmp/handoffs/<brief>.md`, pass that absolute path in the launch
+  prompt, and name `<worktree>` in the brief so the agent `cd`s into it and touches nothing else.
+- **Cleanup:** remove temporary worktrees (`git worktree remove --force ../<repo>.worktrees/<slug>`)
+  once a PR merges or a wave closes.
 
 ### Last lines
 
