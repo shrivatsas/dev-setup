@@ -95,14 +95,14 @@ Prefer small, reviewable edits when the user asks for staged work. For bulk cura
 - `attachments/` and `.obsidian/` are gitignored. Attachments live in Dropbox, not git, so never stage them.
 - Link attachments as `[name](attachments/file.pdf)` or `![[file.png]]`, not `../assets/...`.
 - Appended link sections use a `- TODO links` bullet with tab-indented `[Title](url)` children.
-- A repo may hold unrelated uncommitted edits. Commit only your own change by staging a blob instead of the working file: `git show HEAD:<page>`, add your section, `git hash-object -w --stdin`, then `git update-index --cacheinfo 100644,<sha>,<page>`.
+- A repo may hold unrelated uncommitted edits. Before staging, check `git diff --cached --stat` so you do not overwrite pre-existing staged edits or sweep unrelated files into the commit. To commit only your section on a dirty file, apply the same section to the working file **and** stage a blob built from `HEAD:<page>` plus your section (`git show HEAD:<page>`, add your section, `git hash-object -w --stdin`, then `git update-index --cacheinfo 100644,<sha>,<page>`), and commit only your path(s) (`git commit -m "..." -- <page>`). That keeps `HEAD` and the working tree in sync on your change while leaving unrelated edits unstaged.
 
 ## Bulk Backlog Workflow
 
 Use this when `TODO.md` holds hundreds of links.
 
-1. Parse every entry. Sort by title and URL slug, and fetch only homepages that still have no title.
-2. Treat X posts whose title carries the tweet text as readable and classify them by content. Put unreadable X/LinkedIn posts and private shares under `- Inaccessible`, sorted by creator. Do not promise to read them: X oEmbed may return nothing.
+1. Parse every entry. Sort by title and URL slug, and fetch entries that still have no title or only a generic placeholder (`X post by handle`, `YouTube video`, `LinkedIn post`, `Article`, bare domain).
+2. Treat X posts whose title carries the tweet text as readable and classify them by content. For X posts/articles with generic or `t.co` titles, try X oEmbed first and then `https://api.fxtwitter.com/<handle>/status/<id>` (see step 3); put only what remains unrecoverable after both (plus unreadable LinkedIn posts and private shares) under `- Inaccessible`, sorted by creator.
 3. Review every group by hand before moving anything. Keyword matching misfiles (for example Rust posts under LLM serving), so apply a corrected map by line or index.
 4. Dedupe URLs, keep tags and trailing annotations (rewrite them as `[[X]]`), and drop only label-only lines.
 5. Propose new pages with link counts and an example, and wait for approval. Create only the approved ones. Prefer existing pages first.
@@ -166,11 +166,21 @@ For move operations, verify each moved URL is present in its destination page an
 rg --max-count 25 --max-columns 200 -n '#\[\[' pages    # leftover Logseq tag syntax; expect none
 python3 - <<'PY'
 from pathlib import Path
-todo = Path('pages/TODO.md').read_text()
-moved = Path('moved_urls.txt').read_text().split()   # one URL per line, written by the move step
-still = [u for u in moved if u in todo]
+import re
+url_re = re.compile(r'https?://[^\s\)\]>]+')
+def extract_urls(text):
+    return {u.rstrip('.,;:') for u in url_re.findall(text)}
+todo_urls = extract_urls(Path('pages/TODO.md').read_text())
+# Replace with actual (url, dest_page) pairs from the move step, or read a TSV temp file outside the vault.
+moved = [
+    # ('https://example.com/post', 'pages/Topic.md'),
+]
+still = [(u, d) for u, d in moved if u in todo_urls]
+missing = [(u, d) for u, d in moved if not Path(d).exists() or u not in extract_urls(Path(d).read_text())]
 print(f'moved_urls_still_in_todo={len(still)}')
-for u in still: print(u)
+print(f'moved_urls_missing_from_dest={len(missing)}')
+for label, items in (('still_in_todo', still), ('missing_from_dest', missing)):
+    for u, d in items: print(f'{label}: {u} -> {d}')
 PY
 ```
 
@@ -239,8 +249,8 @@ pages = pkm / 'pages'
 refs = set()
 names = set()
 patterns = [
-    re.compile(r'\]\((?:\.\./)?attachments/([^)]+)\)'),
-    re.compile(r'!?\[\[(?:attachments/)?([^\]|#]+\.[A-Za-z0-9]+)(?:\|[^\]]*)?\]\]'),
+    re.compile(r'\]\(<?(?:\.\./|\./|/)?attachments/([^)>#]+)(?:#[^)>]*)?>?\)'),
+    re.compile(r'!?\[\[(?:attachments/)?([^\]|#]+\.[A-Za-z0-9]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]'),
 ]
 for md in pages.rglob('*.md'):
     text = md.read_text(errors='ignore')
