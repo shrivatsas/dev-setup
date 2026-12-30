@@ -1,54 +1,87 @@
 # Models
 
-Handpicked. Nothing derives these: no catalog lookup, no availability probe, no fallback.
-If an id stops working, the harness refuses to start and says so — that is the check.
+The Shepherd selects a listed model by hand. If it is unavailable, check the authorized
+alternatives. Never fall back automatically to an older model.
 
-| tier | model | harness | notes |
-| --- | --- | --- | --- |
-| planning, architecture | `claude-opus-5-5` | claude | effort `high` — claude has no effort arg, set it in the session |
-| implementation | `claude-opus-5-5`, `claude-sonnet-5-5` | claude | |
-| implementation | `gpt-6-astra` | codex | effort `medium`; levels `low…ultra` |
-| review, code | `commandcode/deepseek/deepseek-v4.1-flash` | pi | provider-qualified: the bare id is ambiguous across commandcode, openrouter and vercel-ai-gateway |
-| review, design | `google/gemini-4-argon` | pi | |
-| review, design | `meta/muse-spark-1.3` | pi | also `meta/muse-spark-1.3-contributor` |
+The roles are in `skills/shepherd/SKILL.md`. Each role is a tier and an effort, never a model;
+this file says what the tiers mean.
+
+## Roles to tier and effort
+
+| role | tier | effort |
+| --- | --- | --- |
+| Pointer (plans) | top | `high` |
+| Shepherd (orchestrates) | mid | `medium` |
+| Digger (builds) | mid | `medium` |
+| Bloodhound (verifies) | mid | `high` |
+| Clown (reflective questions) | mid | `medium` |
+| Retriever (presents for validation) | mid | `medium` |
+
+Use the role's effort unless Hooman explicitly assigns a different effort for the session.
+
+## Tiers to models, per harness
+
+| harness | top tier | mid tier |
+| --- | --- | --- |
+| claude | `claude-fable-5-2`, then `claude-opus-5-6` | `claude-sonnet-5-6` |
+| codex | `gpt-6.3-astra` | `gpt-6.2-sol` |
+| pi | none | `commandcode/deepseek/deepseek-v4.1-flash`, `meta/muse-spark-1.3` |
+| agy | Gemini 4 Neon | Gemini Helium |
+
+- Pi with Command Code (`--provider commandcode`) is available for mid-tier work. Use it
+  first on Pi; provider-qualify `deepseek/deepseek-v4.1-flash` (`commandcode/deepseek/deepseek-v4.1-flash`)
+  because the bare id is ambiguous across `commandcode`, `openrouter` and `vercel-ai-gateway` when
+  more than one is authenticated. Use OpenRouter only when Command Code is out of capacity and the
+  switch is authorized.
+- Choose a different model for the Bloodhound, for example Sol after Helium.
+  Changing only the account, provider or effort still uses the same model.
+
+## Accounts
+
+A model can be listed on one account and not on another, and an account can run out of capacity,
+so pick the account as well as the model.
+
+| harness | accounts |
+| --- | --- |
+| claude | one or more, each at `~/.claude-accounts/<account>` |
+| codex | one or more, each at `~/.codex-accounts/<account>` |
+| pi | one login; providers `commandcode`, `openrouter` |
+| agy | one login |
+
+- **Which account serves which org, and which accounts have an active subscription, are not
+  written here.** This repo is public. The mapping lives in Hooman's personal agent instructions.
+- **Check capacity before you start an agent.** Check live usage through the active runner and
+  each harness directly (for example `agy usage` for both the short and weekly Gemini limits;
+  check Pi's selected provider separately). Missing entries mean unknown capacity. Keep agy
+  eligible when it has room. A catalog entry alone establishes neither quota nor permission to
+  run.
+- **Models can differ by account.** An account's own model list is the check, for example
+  `~/.codex-accounts/<account>/models_cache.json` for codex.
 
 Ids verified against the harnesses' own listings where that is possible:
 
-- **codex** — slug in `~/.codex/models_cache.json`. This is the account's model list, so a miss is meaningful.
-- **pi** — present in `~/.pi/agent/commandcode-models.json` or `models-store.json`. These are provider catalogs, so a hit means listed, not entitled.
-- **claude** — no local list exists. Aliases (`opus`, `sonnet`) or full names resolve at launch; a wrong id fails there.
+- **codex**: slug in `~/.codex-accounts/<account>/models_cache.json`. This is the account's
+  model list, so a miss is meaningful.
+- **pi**: check the provider and exact model ID together in `pi --list-models`.
+- **claude**: no local list exists. Aliases (`opus`, `sonnet`) or full names resolve at launch;
+  a wrong id fails there.
+- **agy**: verify the full ID with `agy models`.
 
 ## Launching
 
-A pane's model is fixed when the agent starts, so pick the model when you start it:
+Pick the model by tier and apply the role's effort at launch. For agy, the launch ID
+includes the effort; choose an available variant that matches the assignment.
 
-```bash
-herdr agent start review --kind pi     --pane wN:p4Y -- --model commandcode/deepseek/deepseek-v4.1-flash
-herdr agent start design --kind claude --pane wN:p4Y -- --model claude-opus-5-5
-herdr agent start impl   --kind codex  --pane wN:p4Y -- -m gpt-6-astra -c model_reasoning_effort=medium
-```
-
-The pane must be at a shell prompt. Accounts are environment variables, not flags — an
-<project> pane has to be launched with its own config dir:
-
-```bash
-CLAUDE_CONFIG_DIR=~/.claude-accounts/<account-scoped> herdr
-```
+Runner-specific launch syntax, provider flags, and account-selection checks live in the active
+runner reference beside `skills/shepherd/SKILL.md`.
 
 claude reads its skills from inside that config dir, so `link.sh` links each account's
-`skills/` too. The default `~/.claude` profile has an expired OAuth session — run claude with
+`skills/` too. The default `~/.claude` profile has an expired OAuth session: run claude with
 an account config dir or it fails before loading anything.
+
+codex cannot load skills by name: prompt it to read the role's `SKILL.md` by path first.
 
 ## Running a review
 
-Review text lives in `prompts/`. Reviews run on pi, never in the pane that wrote the change.
-
-```bash
-herdr agent prompt wN:p4Y "$(cat ~/Documents/dev-setup/prompts/review.md)" --wait --until idle
-herdr agent read wN:p4Y
-```
-
-`prompts/review.md` reviews an implementation; add `--kind`-style intent by hand when the
-subject is a plan or an architecture, and use `prompts/rereview.md` for a round after new
-commits. Append "Report the findings in this pane. Do not post anything to the forge." when
-you do not want review comments written to GitHub.
+Follow [Shepherd §7](skills/shepherd/SKILL.md#7-running-agents) for starting a fresh
+review session and [Bloodhound](skills/bloodhound/SKILL.md) for the review mode and destination.

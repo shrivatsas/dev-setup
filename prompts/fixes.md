@@ -12,5 +12,5 @@ earlier round or another conversation.
 Check the branch out and read it from the working tree. Do not review file-by-file through
 the forge API.
 
-You are the builder this round. Follow `reviewing-changes` in fix mode, and the
+You are the builder this round. Follow `bloodhound` in fix mode, and the
 repository's own review skill if it has one.
